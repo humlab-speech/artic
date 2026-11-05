@@ -2,6 +2,7 @@
 	import { getTick } from '../../stores/app-state.svelte';
 	import { tr } from '../../stores/i18n.svelte';
 	import { configProviderService, viewStateService, dataSourceService } from '../../stores/services';
+	import { paletteState, togglePalette } from '../../stores/palette.svelte';
 	import Button from '../ui/Button.svelte';
 	import Menu from '../ui/Menu.svelte';
 	import { icons } from '../ui/icons';
@@ -62,6 +63,11 @@
 
 	<span class="sb-toolbar-spacer"></span>
 
+	{#if caps && !caps.showStartView}
+		<!-- mousedown keeps focus in an open label editor, so it can be used right away -->
+		<Button id="artic-palette-toggle" icon={icons.palette} label={tr('palette.toggle')} title={tr('palette.toggleHint')}
+			iconOnly={chrome === 'toolbar'} aria-pressed={paletteState.open} onmousedown={(e) => e.preventDefault()} onclick={togglePalette} />
+	{/if}
 	{#if activeButtons?.clear && caps}
 		<Button id="clear" variant="danger" icon={icons.close} label={tr(caps.closeLabelKey)} disabled={!perms.clear} onclick={actions.closeAll} />
 	{/if}

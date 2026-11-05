@@ -63,6 +63,32 @@ describe('palettes', () => {
 				}
 			});
 
+			it('grid headers match the grid and exist in en and sv', () => {
+				for (const g of p.groups) {
+					if (g.colHeaders) {
+						expect(g.rows, g.id).toBeDefined();
+						expect(g.colHeaders.length, g.id).toBe(g.rows![0].length);
+					}
+					if (g.rowHeaders) {
+						expect(g.rows, g.id).toBeDefined();
+						expect(g.rowHeaders.length, g.id).toBe(g.rows!.length);
+					}
+					for (const k of [...(g.colHeaders ?? []), ...(g.rowHeaders ?? [])]) {
+						expect(typeof lookup(en, k), `en ${k}`).toBe('string');
+						expect(typeof lookup(sv, k), `sv ${k}`).toBe('string');
+					}
+				}
+			});
+
+			it('ipa grids have headers', () => {
+				for (const g of p.groups) {
+					if (p.id === 'ipa' && g.rows) {
+						expect(g.colHeaders, g.id).toBeDefined();
+						expect(g.rowHeaders, g.id).toBeDefined();
+					}
+				}
+			});
+
 			it('combining marks are flagged combining', () => {
 				for (const k of all) {
 					const isMark = /^\p{M}$/u.test(k.symbol);

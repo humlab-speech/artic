@@ -313,6 +313,15 @@
 		"resizePanels": "Ändra storlek på paneler"
 	},
 	"palette": {
+		"title": "Symboler",
+		"toggle": "Symboler",
+		"toggleHint": "Visa eller dölj symbolpaletten",
+		"close": "Stäng symbolpaletten",
+		"tabs": "Symboluppsättningar",
+		"xsampa": "X-SAMPA",
+		"xsampaHint": "Konvertera X-SAMPA till IPA vid varje ords slut",
+		"legalLabels": "Tillåtna etiketter",
+		"noInput": "Öppna en etikett för redigering för att infoga symboler",
 		"ipa": "IPA",
 		"extIpa": "Utökad IPA",
 		"prosodic": "Prosodi",
@@ -333,6 +342,46 @@
 			"breakIndices": "ToBI-brottindex",
 			"intsint": "INTSINT",
 			"prosodicMarks": "Gränser, betoning och tonhöjdsrörelse"
+		},
+		"cols": {
+			"bilabial": "Bilabial",
+			"labiodental": "Labiodental",
+			"dental": "Dental",
+			"alveolar": "Alveolar",
+			"postalveolar": "Postalveolar",
+			"retroflex": "Retroflex",
+			"palatal": "Palatal",
+			"velar": "Velar",
+			"uvular": "Uvular",
+			"pharyngeal": "Faryngal",
+			"glottal": "Glottal",
+			"frontUnrounded": "Främre orund.",
+			"frontRounded": "Främre rund.",
+			"centralUnrounded": "Central orund.",
+			"centralRounded": "Central rund.",
+			"backUnrounded": "Bakre orund.",
+			"backRounded": "Bakre rund."
+		},
+		"rows": {
+			"plosiveVl": "Klusil tonl.",
+			"plosiveVd": "Klusil ton.",
+			"fricativeVl": "Frikativa tonl.",
+			"fricativeVd": "Frikativa ton.",
+			"nasal": "Nasal",
+			"trill": "Tremulant",
+			"tap": "Flapp/slag",
+			"approximant": "Approximant",
+			"latFricativeVl": "Lat. frik. tonl.",
+			"latFricativeVd": "Lat. frik. ton.",
+			"latApproximant": "Lat. approx.",
+			"latFlap": "Lat. flapp",
+			"close": "Sluten",
+			"nearClose": "Nära sluten",
+			"closeMid": "Halvsluten",
+			"mid": "Mellan",
+			"openMid": "Halvöppen",
+			"nearOpen": "Nära öppen",
+			"open": "Öppen"
 		}
 	}
 }

@@ -5,6 +5,33 @@
 		{
 			"id": "consonants",
 			"titleKey": "palette.groups.consonants",
+			"colHeaders": [
+				"palette.cols.bilabial",
+				"palette.cols.labiodental",
+				"palette.cols.dental",
+				"palette.cols.alveolar",
+				"palette.cols.postalveolar",
+				"palette.cols.retroflex",
+				"palette.cols.palatal",
+				"palette.cols.velar",
+				"palette.cols.uvular",
+				"palette.cols.pharyngeal",
+				"palette.cols.glottal"
+			],
+			"rowHeaders": [
+				"palette.rows.plosiveVl",
+				"palette.rows.plosiveVd",
+				"palette.rows.fricativeVl",
+				"palette.rows.fricativeVd",
+				"palette.rows.nasal",
+				"palette.rows.trill",
+				"palette.rows.tap",
+				"palette.rows.approximant",
+				"palette.rows.latFricativeVl",
+				"palette.rows.latFricativeVd",
+				"palette.rows.latApproximant",
+				"palette.rows.latFlap"
+			],
 			"rows": [
 				[
 					{
@@ -439,6 +466,23 @@
 		{
 			"id": "vowels",
 			"titleKey": "palette.groups.vowels",
+			"colHeaders": [
+				"palette.cols.frontUnrounded",
+				"palette.cols.frontRounded",
+				"palette.cols.centralUnrounded",
+				"palette.cols.centralRounded",
+				"palette.cols.backUnrounded",
+				"palette.cols.backRounded"
+			],
+			"rowHeaders": [
+				"palette.rows.close",
+				"palette.rows.nearClose",
+				"palette.rows.closeMid",
+				"palette.rows.mid",
+				"palette.rows.openMid",
+				"palette.rows.nearOpen",
+				"palette.rows.open"
+			],
 			"rows": [
 				[
 					{

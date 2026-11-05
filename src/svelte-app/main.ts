@@ -42,6 +42,7 @@ import '../styles/tabbed.scss';
 import '../styles/animation.scss';
 import '../styles/largeTextInputField.scss';
 import '../styles/levelCanvasesGrid.scss';
+import '../styles/palette.scss';
 
 // Design tokens as CSS custom properties; prepended so component styles can override.
 const tokenStyle = document.createElement('style');

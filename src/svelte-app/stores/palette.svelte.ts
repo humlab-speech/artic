@@ -1,4 +1,6 @@
-import { viewStateService, configProviderService } from './services';
+import { tick } from 'svelte';
+import { viewStateService, configProviderService, levelService } from './services';
+import { invalidate } from './app-state.svelte';
 import { insertAtCaret, replaceValue } from '../../core/util/text-insert';
 import { safeGetItem, safeSetItem } from '../../core/util/safe-storage';
 
@@ -22,9 +24,33 @@ export const paletteState = {
 	get activeInput() { return activeInput; },
 };
 
+/**
+ * The drawer changed the level width: re-open an open label editor so it sits on its item
+ * again, keeping the text being typed, the selection and focus.
+ */
+function relayoutLabelEditor(): void {
+	const old = document.querySelector<HTMLTextAreaElement>('textarea.artic-label-edit');
+	if (!old) return;
+	const item = viewStateService.getcurClickItems()?.[0];
+	const elem = levelService.getlasteditAreaElem() as HTMLElement | null;
+	if (!item || !elem?.contains(old)) return;
+	const { value, selectionStart, selectionEnd } = old;
+	levelService.deleteEditArea();
+	levelService.openEditArea(item, elem, viewStateService.getcurClickLevelType());
+	viewStateService.setEditing(true);
+	const ta = elem.querySelector<HTMLTextAreaElement>('textarea.artic-label-edit');
+	if (!ta) return;
+	ta.value = value;
+	ta.setSelectionRange(selectionStart, selectionEnd);
+	ta.focus();
+}
+
+/** Open/close the drawer. It pushes the layout, so canvases re-measure and redraw (invalidate). */
 export function togglePalette(): void {
 	open = !open;
 	safeSetItem(KEY_OPEN, String(open));
+	invalidate();
+	tick().then(relayoutLabelEditor);
 }
 
 export function setTab(id: string): void {

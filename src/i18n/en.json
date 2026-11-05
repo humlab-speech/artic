@@ -313,6 +313,15 @@
 		"resizePanels": "Resize panels"
 	},
 	"palette": {
+		"title": "Symbols",
+		"toggle": "Symbols",
+		"toggleHint": "Show or hide the symbol palette",
+		"close": "Close symbol palette",
+		"tabs": "Symbol sets",
+		"xsampa": "X-SAMPA",
+		"xsampaHint": "Convert X-SAMPA to IPA at the end of each word",
+		"legalLabels": "Allowed labels",
+		"noInput": "Open a label for editing to insert symbols",
 		"ipa": "IPA",
 		"extIpa": "Extended IPA",
 		"prosodic": "Prosodic",
@@ -333,6 +342,46 @@
 			"breakIndices": "ToBI break indices",
 			"intsint": "INTSINT",
 			"prosodicMarks": "Boundaries, stress and pitch movement"
+		},
+		"cols": {
+			"bilabial": "Bilabial",
+			"labiodental": "Labiodental",
+			"dental": "Dental",
+			"alveolar": "Alveolar",
+			"postalveolar": "Postalveolar",
+			"retroflex": "Retroflex",
+			"palatal": "Palatal",
+			"velar": "Velar",
+			"uvular": "Uvular",
+			"pharyngeal": "Pharyngeal",
+			"glottal": "Glottal",
+			"frontUnrounded": "Front unr.",
+			"frontRounded": "Front rd.",
+			"centralUnrounded": "Central unr.",
+			"centralRounded": "Central rd.",
+			"backUnrounded": "Back unr.",
+			"backRounded": "Back rd."
+		},
+		"rows": {
+			"plosiveVl": "Plosive vl.",
+			"plosiveVd": "Plosive vd.",
+			"fricativeVl": "Fricative vl.",
+			"fricativeVd": "Fricative vd.",
+			"nasal": "Nasal",
+			"trill": "Trill",
+			"tap": "Tap/flap",
+			"approximant": "Approximant",
+			"latFricativeVl": "Lat. fric. vl.",
+			"latFricativeVd": "Lat. fric. vd.",
+			"latApproximant": "Lat. approx.",
+			"latFlap": "Lat. flap",
+			"close": "Close",
+			"nearClose": "Near-close",
+			"closeMid": "Close-mid",
+			"mid": "Mid",
+			"openMid": "Open-mid",
+			"nearOpen": "Near-open",
+			"open": "Open"
 		}
 	}
 }

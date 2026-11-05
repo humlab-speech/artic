@@ -10,8 +10,10 @@ vi.mock('../../src/svelte-app/stores/services', () => ({
 	viewStateService: {
 		getcurClickLevelName: () => mocks.level,
 		getCurAttrDef: () => mocks.attr,
+		getcurClickItems: () => [],
 	},
 	configProviderService: { getLevelDefinition: () => mocks.def },
+	levelService: { getlasteditAreaElem: () => null },
 }));
 
 import {

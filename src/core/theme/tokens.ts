@@ -96,6 +96,6 @@ export const metaThemeColor: Record<ThemeName, string> = { light: '#FFFFFF', dar
 
 export const space ={ 1: 0.25, 2: 0.5, 3: 0.75, 4: 1, 5: 1.5, 6: 2 } as const; // rem
 export const radius = { sm: 0.25, md: 0.375, lg: 0.5, pill: 1 } as const; // rem
-export const layout = { headerHeight: 4, toolbarHeight: 2.9, sidebarWidth: 15, railWidth: 2.75 } as const; // rem
+export const layout = { headerHeight: 4, toolbarHeight: 2.9, sidebarWidth: 15, railWidth: 2.75, paletteWidth: 27 } as const; // rem
 export const zIndex = { canvas: 1, chrome: 5, sidebar: 20, menu: 50, toast: 90, modal: 100 } as const;
 export const motion = { period: 400 } as const; // ms
