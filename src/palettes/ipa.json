@@ -1,0 +1,889 @@
+{
+	"id": "ipa",
+	"titleKey": "palette.ipa",
+	"groups": [
+		{
+			"id": "consonants",
+			"titleKey": "palette.groups.consonants",
+			"rows": [
+				[
+					{
+						"symbol": "p",
+						"name": "LATIN SMALL LETTER P"
+					},
+					null,
+					null,
+					{
+						"symbol": "t",
+						"name": "LATIN SMALL LETTER T"
+					},
+					null,
+					{
+						"symbol": "ʈ",
+						"name": "LATIN SMALL LETTER T WITH RETROFLEX HOOK"
+					},
+					{
+						"symbol": "c",
+						"name": "LATIN SMALL LETTER C"
+					},
+					{
+						"symbol": "k",
+						"name": "LATIN SMALL LETTER K"
+					},
+					{
+						"symbol": "q",
+						"name": "LATIN SMALL LETTER Q"
+					},
+					null,
+					{
+						"symbol": "ʔ",
+						"name": "LATIN LETTER GLOTTAL STOP"
+					}
+				],
+				[
+					{
+						"symbol": "b",
+						"name": "LATIN SMALL LETTER B"
+					},
+					null,
+					null,
+					{
+						"symbol": "d",
+						"name": "LATIN SMALL LETTER D"
+					},
+					null,
+					{
+						"symbol": "ɖ",
+						"name": "LATIN SMALL LETTER D WITH TAIL"
+					},
+					{
+						"symbol": "ɟ",
+						"name": "LATIN SMALL LETTER DOTLESS J WITH STROKE"
+					},
+					{
+						"symbol": "ɡ",
+						"name": "LATIN SMALL LETTER SCRIPT G"
+					},
+					{
+						"symbol": "ɢ",
+						"name": "LATIN LETTER SMALL CAPITAL G"
+					},
+					null,
+					null
+				],
+				[
+					{
+						"symbol": "ɸ",
+						"name": "LATIN SMALL LETTER PHI"
+					},
+					{
+						"symbol": "f",
+						"name": "LATIN SMALL LETTER F"
+					},
+					{
+						"symbol": "θ",
+						"name": "GREEK SMALL LETTER THETA"
+					},
+					{
+						"symbol": "s",
+						"name": "LATIN SMALL LETTER S"
+					},
+					{
+						"symbol": "ʃ",
+						"name": "LATIN SMALL LETTER ESH"
+					},
+					{
+						"symbol": "ʂ",
+						"name": "LATIN SMALL LETTER S WITH HOOK"
+					},
+					{
+						"symbol": "ç",
+						"name": "LATIN SMALL LETTER C WITH CEDILLA"
+					},
+					{
+						"symbol": "x",
+						"name": "LATIN SMALL LETTER X"
+					},
+					{
+						"symbol": "χ",
+						"name": "GREEK SMALL LETTER CHI"
+					},
+					{
+						"symbol": "ħ",
+						"name": "LATIN SMALL LETTER H WITH STROKE"
+					},
+					{
+						"symbol": "h",
+						"name": "LATIN SMALL LETTER H"
+					}
+				],
+				[
+					{
+						"symbol": "β",
+						"name": "GREEK SMALL LETTER BETA"
+					},
+					{
+						"symbol": "v",
+						"name": "LATIN SMALL LETTER V"
+					},
+					{
+						"symbol": "ð",
+						"name": "LATIN SMALL LETTER ETH"
+					},
+					{
+						"symbol": "z",
+						"name": "LATIN SMALL LETTER Z"
+					},
+					{
+						"symbol": "ʒ",
+						"name": "LATIN SMALL LETTER EZH"
+					},
+					{
+						"symbol": "ʐ",
+						"name": "LATIN SMALL LETTER Z WITH RETROFLEX HOOK"
+					},
+					{
+						"symbol": "ʝ",
+						"name": "LATIN SMALL LETTER J WITH CROSSED-TAIL"
+					},
+					{
+						"symbol": "ɣ",
+						"name": "LATIN SMALL LETTER GAMMA"
+					},
+					{
+						"symbol": "ʁ",
+						"name": "LATIN LETTER SMALL CAPITAL INVERTED R"
+					},
+					{
+						"symbol": "ʕ",
+						"name": "LATIN LETTER PHARYNGEAL VOICED FRICATIVE"
+					},
+					{
+						"symbol": "ɦ",
+						"name": "LATIN SMALL LETTER H WITH HOOK"
+					}
+				],
+				[
+					{
+						"symbol": "m",
+						"name": "LATIN SMALL LETTER M"
+					},
+					{
+						"symbol": "ɱ",
+						"name": "LATIN SMALL LETTER M WITH HOOK"
+					},
+					null,
+					{
+						"symbol": "n",
+						"name": "LATIN SMALL LETTER N"
+					},
+					null,
+					{
+						"symbol": "ɳ",
+						"name": "LATIN SMALL LETTER N WITH RETROFLEX HOOK"
+					},
+					{
+						"symbol": "ɲ",
+						"name": "LATIN SMALL LETTER N WITH LEFT HOOK"
+					},
+					{
+						"symbol": "ŋ",
+						"name": "LATIN SMALL LETTER ENG"
+					},
+					{
+						"symbol": "ɴ",
+						"name": "LATIN LETTER SMALL CAPITAL N"
+					},
+					null,
+					null
+				],
+				[
+					{
+						"symbol": "ʙ",
+						"name": "LATIN LETTER SMALL CAPITAL B"
+					},
+					null,
+					null,
+					{
+						"symbol": "r",
+						"name": "LATIN SMALL LETTER R"
+					},
+					null,
+					null,
+					null,
+					null,
+					{
+						"symbol": "ʀ",
+						"name": "LATIN LETTER SMALL CAPITAL R"
+					},
+					null,
+					null
+				],
+				[
+					null,
+					{
+						"symbol": "ⱱ",
+						"name": "LATIN SMALL LETTER V WITH RIGHT HOOK"
+					},
+					null,
+					{
+						"symbol": "ɾ",
+						"name": "LATIN SMALL LETTER R WITH FISHHOOK"
+					},
+					null,
+					{
+						"symbol": "ɽ",
+						"name": "LATIN SMALL LETTER R WITH TAIL"
+					},
+					null,
+					null,
+					null,
+					null,
+					null
+				],
+				[
+					null,
+					{
+						"symbol": "ʋ",
+						"name": "LATIN SMALL LETTER V WITH HOOK"
+					},
+					null,
+					{
+						"symbol": "ɹ",
+						"name": "LATIN SMALL LETTER TURNED R"
+					},
+					null,
+					{
+						"symbol": "ɻ",
+						"name": "LATIN SMALL LETTER TURNED R WITH HOOK"
+					},
+					{
+						"symbol": "j",
+						"name": "LATIN SMALL LETTER J"
+					},
+					{
+						"symbol": "ɰ",
+						"name": "LATIN SMALL LETTER TURNED M WITH LONG LEG"
+					},
+					null,
+					null,
+					null
+				],
+				[
+					null,
+					null,
+					null,
+					{
+						"symbol": "ɬ",
+						"name": "LATIN SMALL LETTER L WITH BELT"
+					},
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null
+				],
+				[
+					null,
+					null,
+					null,
+					{
+						"symbol": "ɮ",
+						"name": "LATIN SMALL LETTER LEZH"
+					},
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null
+				],
+				[
+					null,
+					null,
+					null,
+					{
+						"symbol": "l",
+						"name": "LATIN SMALL LETTER L"
+					},
+					null,
+					{
+						"symbol": "ɭ",
+						"name": "LATIN SMALL LETTER L WITH RETROFLEX HOOK"
+					},
+					{
+						"symbol": "ʎ",
+						"name": "LATIN SMALL LETTER TURNED Y"
+					},
+					{
+						"symbol": "ʟ",
+						"name": "LATIN LETTER SMALL CAPITAL L"
+					},
+					null,
+					null,
+					null
+				],
+				[
+					null,
+					null,
+					null,
+					{
+						"symbol": "ɺ",
+						"name": "LATIN SMALL LETTER TURNED R WITH LONG LEG"
+					},
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null
+				]
+			]
+		},
+		{
+			"id": "otherConsonants",
+			"titleKey": "palette.groups.otherConsonants",
+			"keys": [
+				{
+					"symbol": "ʍ",
+					"name": "LATIN SMALL LETTER TURNED W"
+				},
+				{
+					"symbol": "w",
+					"name": "LATIN SMALL LETTER W"
+				},
+				{
+					"symbol": "ɥ",
+					"name": "LATIN SMALL LETTER TURNED H"
+				},
+				{
+					"symbol": "ʜ",
+					"name": "LATIN LETTER SMALL CAPITAL H"
+				},
+				{
+					"symbol": "ʢ",
+					"name": "LATIN LETTER REVERSED GLOTTAL STOP WITH STROKE"
+				},
+				{
+					"symbol": "ʡ",
+					"name": "LATIN LETTER GLOTTAL STOP WITH STROKE"
+				},
+				{
+					"symbol": "ɕ",
+					"name": "LATIN SMALL LETTER C WITH CURL"
+				},
+				{
+					"symbol": "ʑ",
+					"name": "LATIN SMALL LETTER Z WITH CURL"
+				},
+				{
+					"symbol": "ɧ",
+					"name": "LATIN SMALL LETTER HENG WITH HOOK"
+				}
+			]
+		},
+		{
+			"id": "nonPulmonic",
+			"titleKey": "palette.groups.nonPulmonic",
+			"keys": [
+				{
+					"symbol": "ʘ",
+					"name": "LATIN LETTER BILABIAL CLICK"
+				},
+				{
+					"symbol": "ǀ",
+					"name": "LATIN LETTER DENTAL CLICK"
+				},
+				{
+					"symbol": "ǃ",
+					"name": "LATIN LETTER RETROFLEX CLICK"
+				},
+				{
+					"symbol": "ǂ",
+					"name": "LATIN LETTER ALVEOLAR CLICK"
+				},
+				{
+					"symbol": "ǁ",
+					"name": "LATIN LETTER LATERAL CLICK"
+				},
+				{
+					"symbol": "ɓ",
+					"name": "LATIN SMALL LETTER B WITH HOOK"
+				},
+				{
+					"symbol": "ɗ",
+					"name": "LATIN SMALL LETTER D WITH HOOK"
+				},
+				{
+					"symbol": "ʄ",
+					"name": "LATIN SMALL LETTER DOTLESS J WITH STROKE AND HOOK"
+				},
+				{
+					"symbol": "ɠ",
+					"name": "LATIN SMALL LETTER G WITH HOOK"
+				},
+				{
+					"symbol": "ʛ",
+					"name": "LATIN LETTER SMALL CAPITAL G WITH HOOK"
+				},
+				{
+					"symbol": "ʼ",
+					"name": "MODIFIER LETTER APOSTROPHE"
+				}
+			]
+		},
+		{
+			"id": "vowels",
+			"titleKey": "palette.groups.vowels",
+			"rows": [
+				[
+					{
+						"symbol": "i",
+						"name": "LATIN SMALL LETTER I"
+					},
+					{
+						"symbol": "y",
+						"name": "LATIN SMALL LETTER Y"
+					},
+					{
+						"symbol": "ɨ",
+						"name": "LATIN SMALL LETTER I WITH STROKE"
+					},
+					{
+						"symbol": "ʉ",
+						"name": "LATIN SMALL LETTER U BAR"
+					},
+					{
+						"symbol": "ɯ",
+						"name": "LATIN SMALL LETTER TURNED M"
+					},
+					{
+						"symbol": "u",
+						"name": "LATIN SMALL LETTER U"
+					}
+				],
+				[
+					{
+						"symbol": "ɪ",
+						"name": "LATIN LETTER SMALL CAPITAL I"
+					},
+					{
+						"symbol": "ʏ",
+						"name": "LATIN LETTER SMALL CAPITAL Y"
+					},
+					null,
+					null,
+					null,
+					{
+						"symbol": "ʊ",
+						"name": "LATIN SMALL LETTER UPSILON"
+					}
+				],
+				[
+					{
+						"symbol": "e",
+						"name": "LATIN SMALL LETTER E"
+					},
+					{
+						"symbol": "ø",
+						"name": "LATIN SMALL LETTER O WITH STROKE"
+					},
+					{
+						"symbol": "ɘ",
+						"name": "LATIN SMALL LETTER REVERSED E"
+					},
+					{
+						"symbol": "ɵ",
+						"name": "LATIN SMALL LETTER BARRED O"
+					},
+					{
+						"symbol": "ɤ",
+						"name": "LATIN SMALL LETTER RAMS HORN"
+					},
+					{
+						"symbol": "o",
+						"name": "LATIN SMALL LETTER O"
+					}
+				],
+				[
+					null,
+					null,
+					{
+						"symbol": "ə",
+						"name": "LATIN SMALL LETTER SCHWA"
+					},
+					null,
+					null,
+					null
+				],
+				[
+					{
+						"symbol": "ɛ",
+						"name": "LATIN SMALL LETTER OPEN E"
+					},
+					{
+						"symbol": "œ",
+						"name": "LATIN SMALL LIGATURE OE"
+					},
+					{
+						"symbol": "ɜ",
+						"name": "LATIN SMALL LETTER REVERSED OPEN E"
+					},
+					{
+						"symbol": "ɞ",
+						"name": "LATIN SMALL LETTER CLOSED REVERSED OPEN E"
+					},
+					{
+						"symbol": "ʌ",
+						"name": "LATIN SMALL LETTER TURNED V"
+					},
+					{
+						"symbol": "ɔ",
+						"name": "LATIN SMALL LETTER OPEN O"
+					}
+				],
+				[
+					{
+						"symbol": "æ",
+						"name": "LATIN SMALL LETTER AE"
+					},
+					null,
+					{
+						"symbol": "ɐ",
+						"name": "LATIN SMALL LETTER TURNED A"
+					},
+					null,
+					null,
+					null
+				],
+				[
+					{
+						"symbol": "a",
+						"name": "LATIN SMALL LETTER A"
+					},
+					{
+						"symbol": "ɶ",
+						"name": "LATIN LETTER SMALL CAPITAL OE"
+					},
+					null,
+					null,
+					{
+						"symbol": "ɑ",
+						"name": "LATIN SMALL LETTER ALPHA"
+					},
+					{
+						"symbol": "ɒ",
+						"name": "LATIN SMALL LETTER TURNED ALPHA"
+					}
+				]
+			]
+		},
+		{
+			"id": "diacritics",
+			"titleKey": "palette.groups.diacritics",
+			"keys": [
+				{
+					"symbol": "̥",
+					"name": "COMBINING RING BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̊",
+					"name": "COMBINING RING ABOVE",
+					"combining": true
+				},
+				{
+					"symbol": "̬",
+					"name": "COMBINING CARON BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "ʰ",
+					"name": "MODIFIER LETTER SMALL H"
+				},
+				{
+					"symbol": "̹",
+					"name": "COMBINING RIGHT HALF RING BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̜",
+					"name": "COMBINING LEFT HALF RING BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̟",
+					"name": "COMBINING PLUS SIGN BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̠",
+					"name": "COMBINING MINUS SIGN BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̈",
+					"name": "COMBINING DIAERESIS",
+					"combining": true
+				},
+				{
+					"symbol": "̽",
+					"name": "COMBINING X ABOVE",
+					"combining": true
+				},
+				{
+					"symbol": "̩",
+					"name": "COMBINING VERTICAL LINE BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̯",
+					"name": "COMBINING INVERTED BREVE BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "˞",
+					"name": "MODIFIER LETTER RHOTIC HOOK"
+				},
+				{
+					"symbol": "̤",
+					"name": "COMBINING DIAERESIS BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̰",
+					"name": "COMBINING TILDE BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̼",
+					"name": "COMBINING SEAGULL BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "ʷ",
+					"name": "MODIFIER LETTER SMALL W"
+				},
+				{
+					"symbol": "ʲ",
+					"name": "MODIFIER LETTER SMALL J"
+				},
+				{
+					"symbol": "ˠ",
+					"name": "MODIFIER LETTER SMALL GAMMA"
+				},
+				{
+					"symbol": "ˤ",
+					"name": "MODIFIER LETTER SMALL REVERSED GLOTTAL STOP"
+				},
+				{
+					"symbol": "̃",
+					"name": "COMBINING TILDE",
+					"combining": true
+				},
+				{
+					"symbol": "ⁿ",
+					"name": "SUPERSCRIPT LATIN SMALL LETTER N"
+				},
+				{
+					"symbol": "ˡ",
+					"name": "MODIFIER LETTER SMALL L"
+				},
+				{
+					"symbol": "̚",
+					"name": "COMBINING LEFT ANGLE ABOVE",
+					"combining": true
+				},
+				{
+					"symbol": "̪",
+					"name": "COMBINING BRIDGE BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̺",
+					"name": "COMBINING INVERTED BRIDGE BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̻",
+					"name": "COMBINING SQUARE BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̝",
+					"name": "COMBINING UP TACK BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̞",
+					"name": "COMBINING DOWN TACK BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̘",
+					"name": "COMBINING LEFT TACK BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̙",
+					"name": "COMBINING RIGHT TACK BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̴",
+					"name": "COMBINING TILDE OVERLAY",
+					"combining": true
+				}
+			]
+		},
+		{
+			"id": "suprasegmentals",
+			"titleKey": "palette.groups.suprasegmentals",
+			"keys": [
+				{
+					"symbol": "ˈ",
+					"name": "MODIFIER LETTER VERTICAL LINE"
+				},
+				{
+					"symbol": "ˌ",
+					"name": "MODIFIER LETTER LOW VERTICAL LINE"
+				},
+				{
+					"symbol": "ː",
+					"name": "MODIFIER LETTER TRIANGULAR COLON"
+				},
+				{
+					"symbol": "ˑ",
+					"name": "MODIFIER LETTER HALF TRIANGULAR COLON"
+				},
+				{
+					"symbol": ".",
+					"name": "FULL STOP"
+				},
+				{
+					"symbol": "̆",
+					"name": "COMBINING BREVE",
+					"combining": true
+				},
+				{
+					"symbol": "|",
+					"name": "VERTICAL LINE"
+				},
+				{
+					"symbol": "‖",
+					"name": "DOUBLE VERTICAL LINE"
+				},
+				{
+					"symbol": "‿",
+					"name": "UNDERTIE"
+				},
+				{
+					"symbol": "͡",
+					"name": "COMBINING DOUBLE INVERTED BREVE",
+					"combining": true
+				},
+				{
+					"symbol": "͜",
+					"name": "COMBINING DOUBLE BREVE BELOW",
+					"combining": true
+				}
+			]
+		},
+		{
+			"id": "tones",
+			"titleKey": "palette.groups.tones",
+			"keys": [
+				{
+					"symbol": "˥",
+					"name": "MODIFIER LETTER EXTRA-HIGH TONE BAR"
+				},
+				{
+					"symbol": "˦",
+					"name": "MODIFIER LETTER HIGH TONE BAR"
+				},
+				{
+					"symbol": "˧",
+					"name": "MODIFIER LETTER MID TONE BAR"
+				},
+				{
+					"symbol": "˨",
+					"name": "MODIFIER LETTER LOW TONE BAR"
+				},
+				{
+					"symbol": "˩",
+					"name": "MODIFIER LETTER EXTRA-LOW TONE BAR"
+				},
+				{
+					"symbol": "̋",
+					"name": "COMBINING DOUBLE ACUTE ACCENT",
+					"combining": true
+				},
+				{
+					"symbol": "́",
+					"name": "COMBINING ACUTE ACCENT",
+					"combining": true
+				},
+				{
+					"symbol": "̄",
+					"name": "COMBINING MACRON",
+					"combining": true
+				},
+				{
+					"symbol": "̀",
+					"name": "COMBINING GRAVE ACCENT",
+					"combining": true
+				},
+				{
+					"symbol": "̏",
+					"name": "COMBINING DOUBLE GRAVE ACCENT",
+					"combining": true
+				},
+				{
+					"symbol": "̌",
+					"name": "COMBINING CARON",
+					"combining": true
+				},
+				{
+					"symbol": "̂",
+					"name": "COMBINING CIRCUMFLEX ACCENT",
+					"combining": true
+				},
+				{
+					"symbol": "᷄",
+					"name": "COMBINING MACRON-ACUTE",
+					"combining": true
+				},
+				{
+					"symbol": "᷅",
+					"name": "COMBINING GRAVE-MACRON",
+					"combining": true
+				},
+				{
+					"symbol": "᷈",
+					"name": "COMBINING GRAVE-ACUTE-GRAVE",
+					"combining": true
+				},
+				{
+					"symbol": "↓",
+					"name": "DOWNWARDS ARROW"
+				},
+				{
+					"symbol": "↑",
+					"name": "UPWARDS ARROW"
+				},
+				{
+					"symbol": "↗",
+					"name": "NORTH EAST ARROW"
+				},
+				{
+					"symbol": "↘",
+					"name": "SOUTH EAST ARROW"
+				}
+			]
+		}
+	]
+}

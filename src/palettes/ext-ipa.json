@@ -1,0 +1,213 @@
+{
+	"id": "ext-ipa",
+	"titleKey": "palette.extIpa",
+	"groups": [
+		{
+			"id": "extConsonants",
+			"titleKey": "palette.groups.extConsonants",
+			"keys": [
+				{
+					"symbol": "ʬ",
+					"name": "LATIN LETTER BILABIAL PERCUSSIVE"
+				},
+				{
+					"symbol": "ʭ",
+					"name": "LATIN LETTER BIDENTAL PERCUSSIVE"
+				},
+				{
+					"symbol": "ʩ",
+					"name": "LATIN SMALL LETTER FENG DIGRAPH"
+				},
+				{
+					"symbol": "ʪ",
+					"name": "LATIN SMALL LETTER LS DIGRAPH"
+				},
+				{
+					"symbol": "ʫ",
+					"name": "LATIN SMALL LETTER LZ DIGRAPH"
+				},
+				{
+					"symbol": "ⱱ",
+					"name": "LATIN SMALL LETTER V WITH RIGHT HOOK"
+				},
+				{
+					"symbol": "ꞎ",
+					"name": "LATIN SMALL LETTER L WITH RETROFLEX HOOK AND BELT"
+				}
+			]
+		},
+		{
+			"id": "extDiacritics",
+			"titleKey": "palette.groups.extDiacritics",
+			"keys": [
+				{
+					"symbol": "͆",
+					"name": "COMBINING BRIDGE ABOVE",
+					"combining": true
+				},
+				{
+					"symbol": "͇",
+					"name": "COMBINING EQUALS SIGN BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "͈",
+					"name": "COMBINING DOUBLE VERTICAL LINE BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "͉",
+					"name": "COMBINING LEFT ANGLE BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "͊",
+					"name": "COMBINING NOT TILDE ABOVE",
+					"combining": true
+				},
+				{
+					"symbol": "͋",
+					"name": "COMBINING HOMOTHETIC ABOVE",
+					"combining": true
+				},
+				{
+					"symbol": "͌",
+					"name": "COMBINING ALMOST EQUAL TO ABOVE",
+					"combining": true
+				},
+				{
+					"symbol": "͍",
+					"name": "COMBINING LEFT RIGHT ARROW BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "͎",
+					"name": "COMBINING UPWARDS ARROW BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̼",
+					"name": "COMBINING SEAGULL BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̪",
+					"name": "COMBINING BRIDGE BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̺",
+					"name": "COMBINING INVERTED BRIDGE BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̻",
+					"name": "COMBINING SQUARE BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̫",
+					"name": "COMBINING INVERTED DOUBLE ARCH BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "͓",
+					"name": "COMBINING X BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "͔",
+					"name": "COMBINING LEFT ARROWHEAD BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "͕",
+					"name": "COMBINING RIGHT ARROWHEAD BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "͖",
+					"name": "COMBINING RIGHT ARROWHEAD AND UP ARROWHEAD BELOW",
+					"combining": true
+				}
+			]
+		},
+		{
+			"id": "extVoicing",
+			"titleKey": "palette.groups.extVoicing",
+			"keys": [
+				{
+					"symbol": "̥",
+					"name": "COMBINING RING BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̊",
+					"name": "COMBINING RING ABOVE",
+					"combining": true
+				},
+				{
+					"symbol": "̬",
+					"name": "COMBINING CARON BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̤",
+					"name": "COMBINING DIAERESIS BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "̰",
+					"name": "COMBINING TILDE BELOW",
+					"combining": true
+				},
+				{
+					"symbol": "ʰ",
+					"name": "MODIFIER LETTER SMALL H"
+				}
+			]
+		},
+		{
+			"id": "extConnected",
+			"titleKey": "palette.groups.extConnected",
+			"keys": [
+				{
+					"symbol": "(.)",
+					"name": "short pause"
+				},
+				{
+					"symbol": "(..)",
+					"name": "medium pause"
+				},
+				{
+					"symbol": "(...)",
+					"name": "long pause"
+				},
+				{
+					"symbol": "↑",
+					"name": "upward arrow, ingressive airflow"
+				},
+				{
+					"symbol": "↓",
+					"name": "downward arrow, egressive airflow"
+				},
+				{
+					"symbol": "f",
+					"name": "loud speech"
+				},
+				{
+					"symbol": "ff",
+					"name": "louder speech"
+				},
+				{
+					"symbol": "p",
+					"name": "quiet speech"
+				},
+				{
+					"symbol": "pp",
+					"name": "quieter speech"
+				}
+			]
+		}
+	]
+}

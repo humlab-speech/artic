@@ -311,5 +311,28 @@
 	},
 	"layout": {
 		"resizePanels": "Resize panels"
+	},
+	"palette": {
+		"ipa": "IPA",
+		"extIpa": "Extended IPA",
+		"prosodic": "Prosodic",
+		"groups": {
+			"consonants": "Consonants (pulmonic)",
+			"otherConsonants": "Other consonants",
+			"nonPulmonic": "Non-pulmonic consonants",
+			"vowels": "Vowels",
+			"diacritics": "Diacritics",
+			"suprasegmentals": "Suprasegmentals",
+			"tones": "Tones and word accents",
+			"extConsonants": "Consonants",
+			"extDiacritics": "Diacritics",
+			"extVoicing": "Voice and phonation",
+			"extConnected": "Connected speech",
+			"tobiAccents": "ToBI pitch accents",
+			"tobiBoundaries": "ToBI phrase accents and boundary tones",
+			"breakIndices": "ToBI break indices",
+			"intsint": "INTSINT",
+			"prosodicMarks": "Boundaries, stress and pitch movement"
+		}
 	}
 }

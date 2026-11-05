@@ -311,5 +311,28 @@
 	},
 	"layout": {
 		"resizePanels": "Ändra storlek på paneler"
+	},
+	"palette": {
+		"ipa": "IPA",
+		"extIpa": "Utökad IPA",
+		"prosodic": "Prosodi",
+		"groups": {
+			"consonants": "Konsonanter (pulmonella)",
+			"otherConsonants": "Övriga konsonanter",
+			"nonPulmonic": "Icke-pulmonella konsonanter",
+			"vowels": "Vokaler",
+			"diacritics": "Diakritiska tecken",
+			"suprasegmentals": "Suprasegmentella tecken",
+			"tones": "Toner och ordaccenter",
+			"extConsonants": "Konsonanter",
+			"extDiacritics": "Diakritiska tecken",
+			"extVoicing": "Röst och fonation",
+			"extConnected": "Sammanhängande tal",
+			"tobiAccents": "ToBI-tonaccenter",
+			"tobiBoundaries": "ToBI-frasaccenter och gränstoner",
+			"breakIndices": "ToBI-brottindex",
+			"intsint": "INTSINT",
+			"prosodicMarks": "Gränser, betoning och tonhöjdsrörelse"
+		}
 	}
 }
