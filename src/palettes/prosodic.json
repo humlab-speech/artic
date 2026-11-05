@@ -29,14 +29,6 @@
 				{
 					"symbol": "!H*",
 					"name": "downstepped high pitch accent"
-				},
-				{
-					"symbol": "H*+L",
-					"name": "high accent followed by low trailing tone"
-				},
-				{
-					"symbol": "H*+!H",
-					"name": "high accent followed by downstepped high"
 				}
 			]
 		},
@@ -176,11 +168,11 @@
 				},
 				{
 					"symbol": "ˈ",
-					"name": "MODIFIER LETTER VERTICAL LINE"
+					"name": "primary stress"
 				},
 				{
 					"symbol": "ˌ",
-					"name": "MODIFIER LETTER LOW VERTICAL LINE"
+					"name": "secondary stress"
 				},
 				{
 					"symbol": ":",

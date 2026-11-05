@@ -25,6 +25,12 @@ describe('palettes', () => {
 				for (const g of p.groups) expect(keysOf(g).length).toBeGreaterThan(0);
 			});
 
+			it('grid rows have equal length', () => {
+				for (const g of p.groups) {
+					if (g.rows) expect(new Set(g.rows.map((r) => r.length)).size, g.id).toBe(1);
+				}
+			});
+
 			it('every key has non-empty symbol and name', () => {
 				for (const k of all) {
 					expect(k.symbol.length).toBeGreaterThan(0);

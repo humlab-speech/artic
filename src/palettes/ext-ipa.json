@@ -185,11 +185,11 @@
 				},
 				{
 					"symbol": "↑",
-					"name": "upward arrow, ingressive airflow"
+					"name": "upward arrow, egressive airflow"
 				},
 				{
 					"symbol": "↓",
-					"name": "downward arrow, egressive airflow"
+					"name": "downward arrow, ingressive airflow"
 				},
 				{
 					"symbol": "f",
