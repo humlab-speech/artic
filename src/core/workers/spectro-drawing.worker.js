@@ -405,10 +405,11 @@ SpectroDrawingWorker.prototype = {
 			var psd = (2 * Math.pow(global.paint[xIdx][1], 2)) / global.N;
 			var psdLog = 10 * global.log10(psd / global.maxPsd);
 			var scaledVal = ((psdLog + global.dynRangeInDB) / global.dynRangeInDB);
-			if (scaledVal > 1) {
-				scaledVal = 1;
-			} else if (scaledVal < 0) {
+			// !(>= 0) also catches NaN (e.g. 0/0 psd), which draws as silence
+			if (!(scaledVal >= 0)) {
 				scaledVal = 0;
+			} else if (scaledVal > 1) {
+				scaledVal = 1;
 			}
 
 			for (var i = 0; i < global.paint[xIdx].length; i++) {
@@ -427,11 +428,10 @@ SpectroDrawingWorker.prototype = {
 				psd = (2 * Math.pow(global.paint[xIdx][i], 2)) / global.N;
 				psdLog = 10 * global.log10(psd / global.maxPsd);
 				scaledVal = ((psdLog + global.dynRangeInDB) / global.dynRangeInDB);
-				if (scaledVal > 1) {
-					scaledVal = 1;
-				}
-				if (scaledVal < 0) {
+				if (!(scaledVal >= 0)) {
 					scaledVal = 0;
+				} else if (scaledVal > 1) {
+					scaledVal = 1;
 				}
 
 				// !!!! set y1 to this scaled value
