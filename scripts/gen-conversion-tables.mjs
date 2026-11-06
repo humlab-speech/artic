@@ -10,6 +10,9 @@
 // Sources:
 //   https://www.fon.hum.uva.nl/praat/manual/Phonetic_symbols.html (+ __consonants, __vowels, __diacritics)
 //   https://sv.wikipedia.org/wiki/X-SAMPA
+//   X-SAMPA diacritics (_h, _0, ~, ' ...; not on the sv page): J.C. Wells, "Computer-coding the IPA"
+//   (https://www.phon.ucl.ac.uk/home/sampa/x-sampa.htm) and the en.wikipedia X-SAMPA diacritics table.
+//   _< (implosive) has no IPA diacritic; only the letter+_< keys are mapped.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';

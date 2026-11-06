@@ -108,6 +108,64 @@ describe('xsampa', () => {
 		expect(xsampaWord('r\\i')).toBe('ɹi');
 	});
 
+	it.each([
+		['t_h', 'tʰ'],
+		['n_j', 'nʲ'],
+		["t'", 'tʲ'],
+		['k_w', 'kʷ'],
+		['d_G', 'dˠ'],
+		['t_?\\', 'tˤ'],
+		['a_~', 'ã'],
+		['a~', 'ã'],
+		['n_0', 'n̥'],
+		['n=', 'n̩'],
+		['n_=', 'n̩'],
+		['t_d', 't̪'],
+		['e_A', 'e̘'],
+		['e_q', 'e̙'],
+		['i_^', 'i̯'],
+		['p_}', 'p̚'],
+		['e_r', 'e̝'],
+		['e_o', 'e̞'],
+		['a_k', 'a̰'],
+		['a_t', 'a̤'],
+		['s_v', 's̬'],
+		['o_O', 'o̹'],
+		['o_c', 'o̜'],
+		['e_"', 'ë'],
+		['u_+', 'u̟'],
+		['i_-', 'i̠'],
+		['e_x', 'e̽'],
+		['t_a', 't̺'],
+		['t_m', 't̻'],
+		['t_N', 't̼'],
+		['d_n', 'dⁿ'],
+		['d_l', 'dˡ'],
+		['l_e', 'l̴'],
+		['a`', 'a˞'],
+		['@`', 'ɚ'],
+		['mI5k', 'mɪɫk'],
+		['v\\', 'ʋ'],
+		['I\\', 'ᵻ'],
+		['U\\', 'ᵿ'],
+		['a-\\b', 'a‿b'],
+	])('diacritic/suffix %s -> %s', (inp, out) => {
+		expect(xsampaWord(inp)).toBe(out);
+	});
+
+	it('retroflex and click keys still win over the bare diacritic', () => {
+		expect(xsampaWord('d`')).toBe('ɖ');
+		expect(xsampaWord('r\\`')).toBe('ɻ');
+		expect(xsampaWord('=\\')).toBe('ǂ');
+		expect(xsampaWord('|\\|\\')).toBe('ǁ');
+	});
+
+	it('no underscore suffix in the table leaves "_" behind', () => {
+		for (const k of Object.keys(xsampaTable)) {
+			if (k.startsWith('_')) expect(xsampaWord('t' + k), k).not.toContain('_');
+		}
+	});
+
 	it('convertXsampaText per token, keeps whitespace', () => {
 		expect(convertXsampaText('S N')).toBe('ʃ ŋ');
 		expect(convertXsampaText('S  N\n@')).toBe('ʃ  ŋ\nə');
@@ -161,6 +219,6 @@ describe('conversion data', () => {
 });
 
 const XSAMPA_AMBIGUOUS: string[] = [
-	'!', '3', ':', '?', '@', 'B', 'G', 'G\\', 'H', 'J', 'J\\', 'K', 'L', 'M', 'N', 'O', 'R', 'X',
+	'!', '3', ':', '=', '?', '@', 'B', 'G', 'G\\', 'H', 'I', 'J', 'J\\', 'K', 'L', 'M', 'N', 'O', 'R', 'U', 'X',
 	'_B', '_H', '_R', 'g', 'r\\', '|\\',
 ];
