@@ -31,3 +31,19 @@ test('URL mode draws the narrow Phonetic labels in the settled frame', async ({ 
 	});
 	expect(drawn).toEqual(expect.arrayContaining(['i:', 'd']));
 });
+
+// getAttrDefBtnColor read an undefined `level`, which crashed the render of any level with
+// several attribute definitions: in URL mode the Tone tier stayed an unsized, empty canvas.
+test('URL mode draws the Tone tier', async ({ page }) => {
+	const errors: string[] = [];
+	page.on('pageerror', (e) => errors.push(e.message));
+	await page.addInitScript(spy);
+	await openUrlMode(page, 'light');
+	await page.waitForTimeout(3000);
+	const drawn = await page.evaluate(() => {
+		const frames: Map<HTMLCanvasElement, string[]> = (window as any).__frames;
+		return [...frames.values()].find((t) => t.includes('Tone')) ?? [];
+	});
+	expect(drawn).toEqual(expect.arrayContaining(['Tone', 'H*']));
+	expect(errors.filter((m) => m.includes('level is not defined'))).toEqual([]);
+});

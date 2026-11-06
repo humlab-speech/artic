@@ -39,7 +39,7 @@
 	}
 
 	function getAttrDefBtnColor(attrDefName: string): string {
-		const curAttrDef = viewStateService.getCurAttrDef(level.name);
+		const curAttrDef = viewStateService.getCurAttrDef(levelName);
 		if (attrDefName === curAttrDef) {
 			return 'background-color: var(--sb-interactive); border-color: var(--sb-interactive)';
 		}
