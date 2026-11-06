@@ -163,4 +163,30 @@ test('a level whose attribute has legalLabels shows a label picker', async ({ pa
 	await labels.nth(2).click();
 	await expect(ta).toHaveValue('ʃ');
 	await expect(ta).toBeFocused();
+
+	// Illegal typed text, then a legal label click: validation re-runs and Enter commits the label
+	await page.keyboard.type('x');
+	await expect(ta).toHaveClass(/is-invalid/);
+	await labels.first().click();
+	await expect(ta).toHaveValue('V');
+	await expect(ta).not.toHaveClass(/is-invalid/);
+	await page.keyboard.press('Enter');
+	await expect(page.locator('textarea.artic-label-edit')).toHaveCount(0);
+	await expect(page.locator('.artic-modal')).toHaveCount(0);
+	await expect(await openEditor(page)).toHaveValue('V');
+});
+
+test('X-SAMPA converts only the typed word at the caret', async ({ page }) => {
+	await openDemo(page, 'light');
+	await page.click(toggle);
+	await page.click(`${panel} [role=switch]`);
+	const ta = await openEditor(page);
+	// Existing label text and palette inserts are never rewritten
+	await ta.evaluate((e: HTMLTextAreaElement) => { e.value = 'Mary'; e.setSelectionRange(4, 4); });
+	await page.click('#artic-palette-tab-prosodic');
+	await page.click(`${panel} button.sb-palette-key[data-symbol="H*"]`);
+	await page.keyboard.type(' t_h');
+	await page.keyboard.press('Enter');
+	await expect(page.locator('textarea.artic-label-edit')).toHaveCount(0);
+	await expect(await openEditor(page)).toHaveValue('MaryH* tʰ');
 });

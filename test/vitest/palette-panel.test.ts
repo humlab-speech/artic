@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
 	elem: null as HTMLElement | null,
 	editing: false,
 	opened: [] as any[],
+	revalidated: 0,
 }));
 
 vi.mock('../../src/svelte-app/stores/services', () => ({
@@ -21,9 +22,11 @@ vi.mock('../../src/svelte-app/stores/services', () => ({
 		getcurClickItems: () => (mocks.item ? [mocks.item] : []),
 		getcurClickLevelType: () => 'SEGMENT',
 		isEditing: () => mocks.editing,
+		getcursorInTextField: () => false,
 		setEditing: (v: boolean) => { mocks.editing = v; },
 	},
 	configProviderService: { getLevelDefinition: () => mocks.def },
+	handleGlobalKeystrokesService: { revalidateEditArea: () => { mocks.revalidated++; } },
 	levelService: {
 		getlasteditArea: () => mocks.lastArea,
 		getlastID: () => parseInt(mocks.lastArea!.substr(1)),
@@ -432,6 +435,17 @@ describe('PalettePanel legal labels', () => {
 		expect(ta.value).toBe('b');
 		expect(document.activeElement).toBe(ta);
 		expect(enter).not.toHaveBeenCalled();
+	});
+
+	it('label click while editing re-runs the label validation', () => {
+		withLabels([{ name: 'Phonetic', legalLabels: ['a', 'b'] }]);
+		const { container } = render(PalettePanel);
+		const ta = editor('xyz');
+		mocks.editing = true;
+		mocks.revalidated = 0;
+		press(labelBtns(container)[0]);
+		expect(ta.value).toBe('a');
+		expect(mocks.revalidated).toBe(1);
 	});
 
 	it('label buttons are disabled without an active input', () => {

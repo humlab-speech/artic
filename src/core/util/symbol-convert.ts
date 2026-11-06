@@ -75,7 +75,7 @@ export function xsampaWord(word: string): string {
 	while (i < word.length) {
 		let hit = false;
 		for (let len = Math.min(xsampaMax, word.length - i); len >= 1; len--) {
-			const k = word.substr(i, len);
+			const k = word.slice(i, i + len);
 			if (Object.prototype.hasOwnProperty.call(xsampa, k)) {
 				out += xsampa[k];
 				i += len;

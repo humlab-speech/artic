@@ -1,5 +1,5 @@
 import { tick } from 'svelte';
-import { viewStateService, configProviderService, levelService } from './services';
+import { viewStateService, configProviderService, levelService, handleGlobalKeystrokesService } from './services';
 import { invalidate } from './app-state.svelte';
 import { insertAtCaret, replaceValue } from '../../core/util/text-insert';
 import { safeGetItem, safeSetItem } from '../../core/util/safe-storage';
@@ -16,6 +16,7 @@ let open = $state(safeGetItem(KEY_OPEN) === 'true');
 let tab = $state(safeGetItem(KEY_TAB) || 'ipa');
 let xsampa = $state(safeGetItem(KEY_XSAMPA) === 'true');
 let activeInput = $state.raw<TextEl | null>(null);
+let paletteEdit = false;
 
 export const paletteState = {
 	get open() { return open; },
@@ -71,12 +72,41 @@ export function isLabelEditor(el: Element | null): el is TextEl {
 	return !!el && typeof el.matches === 'function' && el.matches(EDITOR_SELECTOR);
 }
 
+/** An editor removed from the DOM (commit, Esc, relayout) is no target any more. */
+function dropStale(): void {
+	if (activeInput && !activeInput.isConnected) activeInput = null;
+}
+
+/** True while pickSymbol/pickLabel dispatch their input event: Praat/X-SAMPA must not touch it. */
+export function isPaletteEdit(): boolean {
+	return paletteEdit;
+}
+
+/**
+ * Re-run the label editor's legalLabels validation (savingAllowed, is-valid/is-invalid).
+ * Value changes made without a keyup (palette picks, converters) would otherwise commit or
+ * reject on a stale result. Same gate as the keyup validation, plus a marked level.
+ */
+export function revalidateEditor(): void {
+	if (!viewStateService.isEditing() || viewStateService.getcursorInTextField()) return;
+	if (!viewStateService.getcurClickLevelName()) return;
+	handleGlobalKeystrokesService.revalidateEditArea();
+}
+
 export function initPaletteTracking(): () => void {
+	dropStale();
 	const onFocusIn = (e: FocusEvent) => {
 		const t = e.target as Element | null;
-		if (isLabelEditor(t)) activeInput = t;
+		dropStale();
+		if (isLabelEditor(t)) {
+			activeInput = t;
+			// A newly opened editor must not inherit savingAllowed from a rejected commit.
+			// Deferred: some callers focus (openEditArea) before setEditing(true).
+			queueMicrotask(revalidateEditor);
+		}
 	};
 	const onFocusOut = (e: FocusEvent) => {
+		dropStale();
 		const next = e.relatedTarget as Element | null;
 		if (next && (isLabelEditor(next) || next.closest(PANEL_SELECTOR))) return;
 		if (e.target === activeInput) activeInput = null;
@@ -99,10 +129,22 @@ export function legalLabels(): string[] | undefined {
 	return Array.isArray(labels) && labels.length > 0 ? labels : undefined;
 }
 
+function edit(write: (el: TextEl) => void): void {
+	dropStale();
+	if (!activeInput) return;
+	paletteEdit = true;
+	try {
+		write(activeInput);
+	} finally {
+		paletteEdit = false;
+	}
+	revalidateEditor();
+}
+
 export function pickSymbol(symbol: string): void {
-	if (activeInput) insertAtCaret(activeInput, symbol);
+	edit((el) => insertAtCaret(el, symbol));
 }
 
 export function pickLabel(label: string): void {
-	if (activeInput) replaceValue(activeInput, label);
+	edit((el) => replaceValue(el, label));
 }

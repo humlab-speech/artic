@@ -11,9 +11,11 @@ vi.mock('../../src/svelte-app/stores/services', () => ({
 		getcurClickLevelName: () => mocks.level,
 		getCurAttrDef: () => mocks.attr,
 		getcurClickItems: () => [],
+		isEditing: () => false,
 	},
 	configProviderService: { getLevelDefinition: () => mocks.def },
 	levelService: { getlasteditAreaElem: () => null },
+	handleGlobalKeystrokesService: { revalidateEditArea: () => {} },
 }));
 
 import {
