@@ -24,6 +24,14 @@ async function canvases(page: Page) {
 	});
 }
 
+/** Wait until the signal canvases (oscillogram, spectrogram), levels and overview have drawn. */
+async function waitPainted(page: Page) {
+	await expect.poll(async () => {
+		const c = await canvases(page);
+		return c.main.filter((x) => x.painted).length >= 2 && [...c.levels, ...c.preview].every((x) => x.painted);
+	}, { timeout: 15_000 }).toBe(true);
+}
+
 async function openEditor(page: Page) {
 	const canvas = page.locator('canvas.artic-level-canvas-markup').first(); // Phonetic (SEGMENT)
 	const box = (await canvas.boundingBox())!;
@@ -39,7 +47,7 @@ async function openEditor(page: Page) {
 
 test('drawer pushes the layout; oscillogram, spectrogram and levels resize and redraw', async ({ page }) => {
 	await openDemo(page, 'light');
-	await page.waitForTimeout(1500);
+	await waitPainted(page);
 	const dpr = await page.evaluate(() => window.devicePixelRatio);
 	const before = await canvases(page);
 	const win = () => page.locator('#mainWindow').evaluate((e) => e.getBoundingClientRect().width);
@@ -49,7 +57,7 @@ test('drawer pushes the layout; oscillogram, spectrogram and levels resize and r
 	await expect(page.locator(panel)).toBeVisible();
 	await expect(page.locator(toggle)).toHaveAttribute('aria-pressed', 'true');
 	const box = (await page.locator(panel).boundingBox())!;
-	expect(box.x + box.width).toBeLessThanOrEqual(1440.5);
+	expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width + 0.5);
 	expect(Math.abs(winBefore - (await win()) - box.width)).toBeLessThanOrEqual(1);
 
 	const shrink = Math.round(box.width * dpr);
@@ -103,7 +111,7 @@ test('keys insert at the caret and the label editor keeps focus', async ({ page 
 
 test('toggling while editing keeps the editor on its segment, with its text and focus', async ({ page }) => {
 	await openDemo(page, 'light');
-	await page.waitForTimeout(1000);
+	await waitPainted(page);
 	const ta = await openEditor(page);
 	await ta.evaluate((e: HTMLTextAreaElement) => { e.value = 'typed'; e.setSelectionRange(1, 3); });
 	const level = page.locator('canvas.artic-level-canvas').first();

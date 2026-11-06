@@ -6,7 +6,9 @@ const mocks = vi.hoisted(() => ({
 	level: undefined as string | undefined,
 	attr: 'Phonetic' as string | undefined,
 	def: undefined as any,
-	item: undefined as any,
+	item: undefined as any, // curClickItems[0]
+	items: {} as Record<number, any>, // level items by id
+	lastArea: null as string | null, // LevelService.lasteditArea ('_' + id)
 	elem: null as HTMLElement | null,
 	editing: false,
 	opened: [] as any[],
@@ -18,17 +20,22 @@ vi.mock('../../src/svelte-app/stores/services', () => ({
 		getCurAttrDef: () => mocks.attr,
 		getcurClickItems: () => (mocks.item ? [mocks.item] : []),
 		getcurClickLevelType: () => 'SEGMENT',
+		isEditing: () => mocks.editing,
 		setEditing: (v: boolean) => { mocks.editing = v; },
 	},
 	configProviderService: { getLevelDefinition: () => mocks.def },
 	levelService: {
+		getlasteditArea: () => mocks.lastArea,
+		getlastID: () => parseInt(mocks.lastArea!.substr(1)),
+		getItemFromLevelById: (_name: string, id: number) => mocks.items[id] ?? null,
 		getlasteditAreaElem: () => mocks.elem,
-		deleteEditArea: () => { mocks.elem?.querySelector('textarea')?.remove(); mocks.editing = false; },
+		deleteEditArea: () => { if (mocks.lastArea) document.querySelector('.' + mocks.lastArea)?.remove(); mocks.editing = false; },
 		// Stand-in for LevelService.openEditArea: new textarea with the stored label, all selected, focused
 		openEditArea: (item: any, elem: HTMLElement, type: string) => {
 			mocks.opened.push({ item, elem, type });
 			const ta = document.createElement('textarea');
-			ta.className = '_1 artic-label-edit';
+			ta.id = '_' + item.id;
+			ta.className = '_' + item.id + ' artic-label-edit';
 			ta.value = item.labels[0].value;
 			elem.prepend(ta);
 			ta.setSelectionRange(0, ta.value.length);
@@ -94,6 +101,8 @@ beforeEach(() => {
 	mocks.attr = 'Phonetic';
 	mocks.def = undefined;
 	mocks.item = undefined;
+	mocks.items = {};
+	mocks.lastArea = null;
 	mocks.elem = null;
 	mocks.editing = false;
 	mocks.opened = [];
@@ -154,23 +163,35 @@ describe('PalettePanel open/closed', () => {
 });
 
 describe('toggling while a label editor is open', () => {
-	it('re-opens the editor at the new geometry, keeping text, selection and focus', async () => {
-		render(PalettePanel);
+	/** An open editor for item `id` as LevelService leaves it: textarea `_id` in the level element. */
+	function openEdit(id: number, value: string) {
 		const level = document.createElement('div');
 		document.body.appendChild(level);
 		mocks.elem = level;
-		mocks.item = { id: 1, labels: [{ name: 'Phonetic', value: 'old' }] };
+		mocks.items[id] = { id, labels: [{ name: 'Phonetic', value: 'old' + id }] };
+		mocks.lastArea = '_' + id;
+		mocks.editing = true;
 		const ta = document.createElement('textarea');
-		ta.className = '_1 artic-label-edit';
+		ta.id = '_' + id;
+		ta.className = '_' + id + ' artic-label-edit';
 		level.prepend(ta);
 		ta.focus();
-		ta.value = 'typed';
+		ta.value = value;
 		ta.setSelectionRange(2, 3);
-		mocks.editing = true;
-
+		return { level, ta };
+	}
+	async function toggleAndSettle() {
 		togglePalette();
 		await tick();
 		await tick();
+	}
+
+	it('re-opens the editor at the new geometry, keeping text, selection and focus', async () => {
+		render(PalettePanel);
+		const { level, ta } = openEdit(1, 'typed');
+		mocks.item = mocks.items[1];
+
+		await toggleAndSettle();
 
 		expect(mocks.opened).toHaveLength(1);
 		expect(mocks.opened[0].elem).toBe(level);
@@ -184,12 +205,60 @@ describe('toggling while a label editor is open', () => {
 		expect(mocks.editing).toBe(true);
 	});
 
+	it('uses the item being edited, not curClickItems (e.g. after inserting a segment)', async () => {
+		render(PalettePanel);
+		const { level } = openEdit(1, 'typed');
+		mocks.items[2] = { id: 2, labels: [{ name: 'Phonetic', value: 'other' }] };
+		mocks.item = mocks.items[2]; // stale click item
+
+		await toggleAndSettle();
+
+		expect(mocks.opened.map((o) => o.item.id)).toEqual([1]);
+		const now = level.querySelector<HTMLTextAreaElement>('textarea.artic-label-edit')!;
+		// The commit reads '.' + lasteditArea: the reopened editor must carry that class
+		expect(document.querySelector('.' + mocks.lastArea)).toBe(now);
+		expect(now.value).toBe('typed');
+		expect(level.querySelectorAll('textarea')).toHaveLength(1);
+	});
+
+	it('textarea not the one being edited: no relayout, textarea untouched, no throw', async () => {
+		render(PalettePanel);
+		const { level, ta } = openEdit(1, 'typed');
+		mocks.lastArea = '_2';
+		mocks.items[2] = { id: 2, labels: [{ name: 'Phonetic', value: 'other' }] };
+		mocks.item = mocks.items[2];
+
+		await toggleAndSettle();
+
+		expect(mocks.opened).toEqual([]);
+		expect(level.querySelector('textarea')).toBe(ta);
+		expect(ta.value).toBe('typed');
+		expect(document.activeElement).toBe(ta);
+	});
+
+	it('no relayout when not editing, without a last edit area, or when the item is gone', async () => {
+		render(PalettePanel);
+		const { ta } = openEdit(1, 'typed');
+		mocks.item = mocks.items[1];
+		mocks.editing = false;
+		await toggleAndSettle();
+		mocks.editing = true;
+		mocks.lastArea = null;
+		await toggleAndSettle();
+		mocks.lastArea = '_1';
+		mocks.items = {};
+		await toggleAndSettle();
+		expect(mocks.opened).toEqual([]);
+		expect(ta.isConnected).toBe(true);
+		expect(ta.value).toBe('typed');
+	});
+
 	it('does nothing when no editor is open', async () => {
 		mocks.elem = document.createElement('div');
-		mocks.item = { id: 1, labels: [{ name: 'Phonetic', value: 'x' }] };
-		togglePalette();
-		await tick();
-		await tick();
+		mocks.items[1] = { id: 1, labels: [{ name: 'Phonetic', value: 'x' }] };
+		mocks.lastArea = '_1';
+		mocks.editing = true;
+		await toggleAndSettle();
 		expect(mocks.opened).toEqual([]);
 	});
 });
@@ -278,6 +347,29 @@ describe('PalettePanel keys', () => {
 		ta.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
 		press(key(container, 'ʃ'));
 		expect(ta.value).toBe('aʃ');
+	});
+
+	it('a composition left open (no compositionend) does not block keys for the next editor', () => {
+		const { container } = render(PalettePanel);
+		const a = editor('a');
+		a.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+		const b = editor('b');
+		b.setSelectionRange(1, 1);
+		press(key(container, 'ʃ'));
+		expect(b.value).toBe('bʃ');
+	});
+
+	it('composing resets when the active editor disconnects', () => {
+		const { container } = render(PalettePanel);
+		const a = editor('a');
+		a.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+		a.remove();
+		invalidate();
+		flushSync();
+		expect(keys(container).every((k) => k.disabled)).toBe(true);
+		const b = editor('');
+		press(key(container, 'ʃ'));
+		expect(b.value).toBe('ʃ');
 	});
 
 	it('X-SAMPA switch toggles and persists', () => {

@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { palettes, type PaletteGroup, type PaletteKey } from '../../palettes';
 	import {
-		paletteState, togglePalette, setTab, setXsampa, legalLabels, pickSymbol, pickLabel,
+		paletteState, togglePalette, setTab, setXsampa, legalLabels, pickSymbol, pickLabel, isLabelEditor,
 	} from '../stores/palette.svelte';
 	import { getTick } from '../stores/app-state.svelte';
 	import { tr } from '../stores/i18n.svelte';
@@ -23,16 +23,25 @@
 	// The persisted tab may name a palette that no longer exists
 	let current = $derived(palettes.find((p) => p.id === paletteState.tab) ?? palettes[0]);
 
-	// Inserting into a field mid-composition would corrupt the IME's pending text
+	// Inserting into a field mid-composition would corrupt the IME's pending text.
+	// A composition can end without compositionend (editor removed): reset on a new editor too.
 	let composing = false;
+	$effect(() => {
+		void paletteState.activeInput;
+		void active;
+		composing = false;
+	});
 	onMount(() => {
 		const start = () => { composing = true; };
 		const end = () => { composing = false; };
+		const focus = (e: FocusEvent) => { if (isLabelEditor(e.target as Element | null)) composing = false; };
 		document.addEventListener('compositionstart', start, true);
 		document.addEventListener('compositionend', end, true);
+		document.addEventListener('focusin', focus, true);
 		return () => {
 			document.removeEventListener('compositionstart', start, true);
 			document.removeEventListener('compositionend', end, true);
+			document.removeEventListener('focusin', focus, true);
 		};
 	});
 

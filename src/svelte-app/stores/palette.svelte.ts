@@ -27,13 +27,17 @@ export const paletteState = {
 /**
  * The drawer changed the level width: re-open an open label editor so it sits on its item
  * again, keeping the text being typed, the selection and focus.
+ * Only the editor the commit will read ('.' + lasteditArea, item getlastID()) is reopened;
+ * curClickItems can name another item (after inserting a segment/event, anchor navigation).
  */
 function relayoutLabelEditor(): void {
 	const old = document.querySelector<HTMLTextAreaElement>('textarea.artic-label-edit');
 	if (!old) return;
-	const item = viewStateService.getcurClickItems()?.[0];
+	const area = levelService.getlasteditArea();
+	if (!area || old.id !== area || !viewStateService.isEditing()) return;
+	const item = levelService.getItemFromLevelById(viewStateService.getcurClickLevelName(), levelService.getlastID());
 	const elem = levelService.getlasteditAreaElem() as HTMLElement | null;
-	if (!item || !elem?.contains(old)) return;
+	if (!item || '_' + item.id !== area || !elem?.contains(old)) return;
 	const { value, selectionStart, selectionEnd } = old;
 	levelService.deleteEditArea();
 	levelService.openEditArea(item, elem, viewStateService.getcurClickLevelType());
