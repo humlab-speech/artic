@@ -99,8 +99,12 @@
 			);
 		}
 
-		const mTxtImgWidth = ctx.measureText('m').width * fontScaleService.scaleX;
-		const zeroTxtImgWidth = ctx.measureText('0').width * fontScaleService.scaleX;
+		// Width in canvas px of txt in the font it is drawn in. Never rely on the leftover ctx.font:
+		// it differs between the first frame after a resize and later redraws.
+		const textWidth = (txt: string, px: number, family: string) => {
+			ctx.font = px + 'px ' + family;
+			return ctx.measureText(txt).width * fontScaleService.scaleX;
+		};
 
 		if (level.type === 'SEGMENT') {
 			ctx.fillStyle = cs().color.boundary;
@@ -129,7 +133,7 @@
 					ctx.font = (fontSize - 2) + 'px ' + labelFontFamily;
 
 					// label text
-					if (curLabVal !== undefined && posE - posS > mTxtImgWidth * curLabVal.length) {
+					if (curLabVal !== undefined && posE - posS > textWidth(curLabVal, labelFontSize - 2, labelFontFamily)) {
 						fontScaleService.drawUndistortedText(
 							ctx, curLabVal, labelFontSize - 2, labelFontFamily,
 							posS + (posE - posS) / 2,
@@ -163,7 +167,7 @@
 
 					if (open) {
 						// sampleStart numbers
-						if (posE - posS > zeroTxtImgWidth * item.sampleStart.toString().length && isOpen) {
+						if (posE - posS > textWidth(String(item.sampleStart), fontSize - 2, fontFamily) && isOpen) {
 							fontScaleService.drawUndistortedText(
 								ctx, item.sampleStart, fontSize - 2, fontFamily,
 								posS + 3, (fontSize * scaleY) / 2,
@@ -173,7 +177,7 @@
 
 						// sampleDur numbers
 						const durtext = 'dur: ' + item.sampleDur + ' ';
-						if (posE - posS > zeroTxtImgWidth * durtext.length && isOpen) {
+						if (posE - posS > textWidth(durtext, fontSize - 2, fontFamily) && isOpen) {
 							fontScaleService.drawUndistortedText(
 								ctx, durtext, fontSize - 2, fontFamily,
 								posE - (ctx.measureText(durtext).width * fontScaleService.scaleX),
