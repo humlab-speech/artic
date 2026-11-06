@@ -19,7 +19,7 @@ Keyboard shortcuts to open or navigate the panel (mouse only, decided), search, 
 - Silently altering labels that are not IPA (see X-SAMPA).
 
 ## Decided behaviour
-**Insertion target:** focused label textarea (`LevelService.openEditArea`), hierarchy label input, or `LargeTextFieldInput`. No active input: keys disabled and greyed.
+**Insertion target:** focused label textarea (`LevelService.openEditArea`), hierarchy label input, or `LargeTextFieldInput`. No active input: keys disabled and greyed. Descoped after review: the drawer is not reachable by mouse while the hierarchy modal is open, so the hierarchy label input gets the typed Praat/X-SAMPA converters only.
 
 **Palette data:** JSON in `src/palettes/`, one generic `PalettePanel` renders any file. Keys show the symbol; tooltip shows name and code point. Grouped as on the charts (consonants place x manner, vowels, diacritics, suprasegmentals, tones). Combining diacritics shown on a dotted circle and inserted bare so they attach to the preceding character. Group/tab names in i18n; symbol names English only.
 
