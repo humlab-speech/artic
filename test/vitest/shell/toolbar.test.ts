@@ -1,11 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render } from '@testing-library/svelte';
+import { flushSync } from 'svelte';
 import { setLanguage } from '../../../src/core/util/i18n';
 import { shell, setup } from './shell-mock';
 
 vi.mock('../../../src/svelte-app/stores/services', async () => (await import('./shell-mock')).servicesFactory());
 
 import Toolbar from '../../../src/svelte-app/components/shell/Toolbar.svelte';
+import { paletteState } from '../../../src/svelte-app/stores/palette.svelte';
 
 const all = { showHierarchy: true, search: true, specSettings: true, clear: true, openDemoDB: true, connect: true };
 const names = (c: HTMLElement) => Array.from(c.querySelectorAll('button')).map((b) => b.textContent?.trim());
@@ -45,10 +47,10 @@ describe('Toolbar per data source', () => {
 		expect(container.querySelector('#clear')).not.toBeNull();
 	});
 
-	it('hides what activeButtons does not enable', () => {
+	it('hides what activeButtons does not enable (the symbol palette toggle is always there)', () => {
 		setup('demo', { clear: true });
 		const n = names(render(Toolbar).container);
-		expect(n).toEqual(['Close demo database']);
+		expect(n).toEqual(['Symbols', 'Close demo database']);
 	});
 
 	it('labels follow the language', () => {
@@ -70,6 +72,35 @@ describe('Toolbar chrome levels', () => {
 		const { container } = render(Toolbar, { chrome: 'embedded' });
 		expect(container.querySelector('#aboutBtn')).toBeNull();
 		expect(container.querySelector('.sb-data-selector')).toBeNull();
+	});
+});
+
+describe('Toolbar symbol palette toggle', () => {
+	it.each(['demo', 'local', 'server', 'url'] as const)('%s: shown without activeButtons', (src) => {
+		setup(src, {});
+		expect(render(Toolbar).container.querySelector('#artic-palette-toggle')).not.toBeNull();
+	});
+
+	it('not on the start view (chrome="toolbar")', () => {
+		setup('none', all);
+		expect(render(Toolbar, { chrome: 'toolbar' }).container.querySelector('#artic-palette-toggle')).toBeNull();
+	});
+
+	it('toggles the panel state, aria-pressed follows, mousedown keeps focus', () => {
+		setup('demo', {});
+		const btn = render(Toolbar).container.querySelector<HTMLButtonElement>('#artic-palette-toggle')!;
+		const before = paletteState.open;
+		expect(btn.getAttribute('aria-pressed')).toBe(String(before));
+		const md = new MouseEvent('mousedown', { bubbles: true, cancelable: true });
+		btn.dispatchEvent(md);
+		expect(md.defaultPrevented).toBe(true);
+		btn.click();
+		flushSync();
+		expect(paletteState.open).toBe(!before);
+		expect(btn.getAttribute('aria-pressed')).toBe(String(!before));
+		btn.click();
+		flushSync();
+		expect(paletteState.open).toBe(before);
 	});
 });
 

@@ -1,0 +1,200 @@
+{
+	"id": "prosodic",
+	"titleKey": "palette.prosodic",
+	"groups": [
+		{
+			"id": "tobiAccents",
+			"titleKey": "palette.groups.tobiAccents",
+			"keys": [
+				{
+					"symbol": "H*",
+					"name": "high pitch accent"
+				},
+				{
+					"symbol": "L*",
+					"name": "low pitch accent"
+				},
+				{
+					"symbol": "L+H*",
+					"name": "rising pitch accent, high on stressed syllable"
+				},
+				{
+					"symbol": "L*+H",
+					"name": "scooped rising pitch accent, low on stressed syllable"
+				},
+				{
+					"symbol": "H+!H*",
+					"name": "falling pitch accent, downstepped high"
+				},
+				{
+					"symbol": "!H*",
+					"name": "downstepped high pitch accent"
+				}
+			]
+		},
+		{
+			"id": "tobiBoundaries",
+			"titleKey": "palette.groups.tobiBoundaries",
+			"keys": [
+				{
+					"symbol": "H-",
+					"name": "high phrase accent"
+				},
+				{
+					"symbol": "L-",
+					"name": "low phrase accent"
+				},
+				{
+					"symbol": "!H-",
+					"name": "downstepped high phrase accent"
+				},
+				{
+					"symbol": "H%",
+					"name": "high boundary tone"
+				},
+				{
+					"symbol": "L%",
+					"name": "low boundary tone"
+				},
+				{
+					"symbol": "%",
+					"name": "intonational phrase boundary"
+				},
+				{
+					"symbol": "L-L%",
+					"name": "low phrase accent and low boundary tone"
+				},
+				{
+					"symbol": "L-H%",
+					"name": "low phrase accent and high boundary tone"
+				},
+				{
+					"symbol": "H-L%",
+					"name": "high phrase accent and low boundary tone"
+				},
+				{
+					"symbol": "H-H%",
+					"name": "high phrase accent and high boundary tone"
+				},
+				{
+					"symbol": "^",
+					"name": "upstep marker"
+				},
+				{
+					"symbol": "*?",
+					"name": "uncertain pitch accent"
+				},
+				{
+					"symbol": "X*?",
+					"name": "pitch accent of uncertain type"
+				}
+			]
+		},
+		{
+			"id": "breakIndices",
+			"titleKey": "palette.groups.breakIndices",
+			"keys": [
+				{
+					"symbol": "0",
+					"name": "break index 0, cliticised, no boundary"
+				},
+				{
+					"symbol": "1",
+					"name": "break index 1, normal word boundary"
+				},
+				{
+					"symbol": "2",
+					"name": "break index 2, mismatch or hesitation"
+				},
+				{
+					"symbol": "3",
+					"name": "break index 3, intermediate phrase boundary"
+				},
+				{
+					"symbol": "4",
+					"name": "break index 4, full intonation phrase boundary"
+				}
+			]
+		},
+		{
+			"id": "intsint",
+			"titleKey": "palette.groups.intsint",
+			"keys": [
+				{
+					"symbol": "T",
+					"name": "INTSINT top, absolute tone"
+				},
+				{
+					"symbol": "M",
+					"name": "INTSINT mid, absolute tone"
+				},
+				{
+					"symbol": "B",
+					"name": "INTSINT bottom, absolute tone"
+				},
+				{
+					"symbol": "H",
+					"name": "INTSINT higher, relative tone"
+				},
+				{
+					"symbol": "L",
+					"name": "INTSINT lower, relative tone"
+				},
+				{
+					"symbol": "U",
+					"name": "INTSINT upstepped, relative tone"
+				},
+				{
+					"symbol": "D",
+					"name": "INTSINT downstepped, relative tone"
+				},
+				{
+					"symbol": "S",
+					"name": "INTSINT same, relative tone"
+				}
+			]
+		},
+		{
+			"id": "prosodicMarks",
+			"titleKey": "palette.groups.prosodicMarks",
+			"keys": [
+				{
+					"symbol": "|",
+					"name": "minor prosodic boundary"
+				},
+				{
+					"symbol": "‖",
+					"name": "major prosodic boundary"
+				},
+				{
+					"symbol": "ˈ",
+					"name": "primary stress"
+				},
+				{
+					"symbol": "ˌ",
+					"name": "secondary stress"
+				},
+				{
+					"symbol": ":",
+					"name": "colon, lengthening mark"
+				},
+				{
+					"symbol": "↗",
+					"name": "NORTH EAST ARROW"
+				},
+				{
+					"symbol": "↘",
+					"name": "SOUTH EAST ARROW"
+				},
+				{
+					"symbol": "↑",
+					"name": "UPWARDS ARROW"
+				},
+				{
+					"symbol": "↓",
+					"name": "DOWNWARDS ARROW"
+				}
+			]
+		}
+	]
+}

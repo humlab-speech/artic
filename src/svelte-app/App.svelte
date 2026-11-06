@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { t } from '../core/util/i18n';
 	import AppHeader from './components/shell/AppHeader.svelte';
 	import Toolbar from './components/shell/Toolbar.svelte';
@@ -15,6 +16,9 @@
 	import NewVersionHint from './components/NewVersionHint.svelte';
 	import SignalArea from './components/SignalArea.svelte';
 	import TwoDimPanel from './components/TwoDimPanel.svelte';
+	import PalettePanel from './components/PalettePanel.svelte';
+	import { initPaletteTracking } from './stores/palette.svelte';
+	import { initPaletteConverter } from './utils/palette-converter';
 	import {
 		initServices,
 		viewStateService,
@@ -73,6 +77,13 @@
 
 	// Bind global keys
 	handleGlobalKeystrokesService.bindGlobalKeys();
+
+	// Symbol palette: track the focused label editor and convert typed shortcuts
+	onMount(() => {
+		const stopTracking = initPaletteTracking();
+		const stopConverter = initPaletteConverter();
+		return () => { stopTracking(); stopConverter(); };
+	});
 
 	// Event bus listeners
 	eventBus.on('connectionDisrupted').subscribe(() => {
@@ -492,6 +503,7 @@
 		{#if !showStartView}<BottomMenu />{/if}
 	</div>
 
+	{#if !showStartView}<PalettePanel />{/if}
 	<PerspectivesSidebar />
 </div>
 </div>

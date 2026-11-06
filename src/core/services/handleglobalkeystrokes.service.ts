@@ -87,28 +87,37 @@ export class HandleGlobalKeyStrokes{
     private applyKeyCodeUp (code) {
         scheduleUpdate(() => {
             if (code !== this.ConfigProviderService.vals.keyMappings.esc && code !== this.ConfigProviderService.vals.keyMappings.createNewItemAtSelection) {
-                var domElement = document.querySelector('.' + this.LevelService.getlasteditArea()) as HTMLTextAreaElement | null;
-                var str = domElement ? domElement.value : '';
-                this.ViewStateService.setSavingAllowed(true);
-                var curAttrIndex = this.ViewStateService.getCurAttrIndex(this.ViewStateService.getcurClickLevelName());
-                var lvlDefs = this.ConfigProviderService.getLevelDefinition(this.ViewStateService.getcurClickLevelName());
-                var definitions = {} as any;
-                if (lvlDefs.attributeDefinitions !== undefined && lvlDefs.attributeDefinitions.length > 0) {
-                    definitions = this.ConfigProviderService.getLevelDefinition(this.ViewStateService.getcurClickLevelName()).attributeDefinitions[curAttrIndex];
-                }
-                if (definitions.legalLabels !== undefined && str.length > 0) {
-                    if (definitions.legalLabels.indexOf(str) < 0) {
-                        this.ViewStateService.setSavingAllowed(false);
-                    }
-                }
-                if (domElement) {
-                    // Colours come from .is-valid / .is-invalid (styles/ui.scss)
-                    const allowed = this.ViewStateService.isSavingAllowed();
-                    domElement.classList.toggle('is-valid', allowed);
-                    domElement.classList.toggle('is-invalid', !allowed);
-                }
+                this.revalidateEditArea();
             }
         });
+    };
+
+    /**
+     * Validate the open label editor ('.' + lasteditArea) against the attribute's legalLabels:
+     * sets savingAllowed and the is-valid / is-invalid classes. Runs on keyup while editing;
+     * also called after programmatic value changes (symbol palette, converters) that fire no keyup.
+     */
+    public revalidateEditArea () {
+        var domElement = document.querySelector('.' + this.LevelService.getlasteditArea()) as HTMLTextAreaElement | null;
+        var str = domElement ? domElement.value : '';
+        this.ViewStateService.setSavingAllowed(true);
+        var curAttrIndex = this.ViewStateService.getCurAttrIndex(this.ViewStateService.getcurClickLevelName());
+        var lvlDefs = this.ConfigProviderService.getLevelDefinition(this.ViewStateService.getcurClickLevelName());
+        var definitions = {} as any;
+        if (lvlDefs.attributeDefinitions !== undefined && lvlDefs.attributeDefinitions.length > 0) {
+            definitions = this.ConfigProviderService.getLevelDefinition(this.ViewStateService.getcurClickLevelName()).attributeDefinitions[curAttrIndex];
+        }
+        if (definitions.legalLabels !== undefined && str.length > 0) {
+            if (definitions.legalLabels.indexOf(str) < 0) {
+                this.ViewStateService.setSavingAllowed(false);
+            }
+        }
+        if (domElement) {
+            // Colours come from .is-valid / .is-invalid (styles/ui.scss)
+            const allowed = this.ViewStateService.isSavingAllowed();
+            domElement.classList.toggle('is-valid', allowed);
+            domElement.classList.toggle('is-invalid', !allowed);
+        }
     };
 
     /**

@@ -140,8 +140,9 @@
 		startSample = -1;
 	}
 
-	function syncCanvasSize(c: HTMLCanvasElement) {
-		if (!c) return;
+	/** Match the backing store to the CSS size; true if it changed (which clears the canvas). */
+	function syncCanvasSize(c: HTMLCanvasElement): boolean {
+		if (!c) return false;
 		const rect = c.getBoundingClientRect();
 		const dpr = window.devicePixelRatio || 1;
 		const w = Math.round(rect.width * dpr);
@@ -149,13 +150,16 @@
 		if (c.width !== w || c.height !== h) {
 			c.width = w;
 			c.height = h;
+			return true;
 		}
+		return false;
 	}
 
 	$effect(() => {
 		const _tick = getViewportTick();
 		if (!canvas || !markupCanvas) return;
-		syncCanvasSize(canvas);
+		// A resize (window, symbol palette drawer) clears the envelope: draw it again
+		if (syncCanvasSize(canvas)) envelopeHasBeenDrawn = false;
 		syncCanvasSize(markupCanvas);
 
 		// Detect bundle change: reset envelope flag

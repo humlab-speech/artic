@@ -5,7 +5,7 @@ import {
 	faBackward, faBackwardFast, faBackwardStep, faChevronDown, faChevronRight, faChevronUp,
 	faCircleCheck, faCircleExclamation, faCircleHalfStroke, faCircleInfo, faCirclePlay, faDatabase,
 	faFileArrowUp, faFileExport, faFilter, faFloppyDisk, faForward, faForwardFast, faForwardStep,
-	faGear, faGlobe, faGripLines, faLayerGroup, faLock, faLockOpen, faMagnifyingGlass,
+	faGear, faGlobe, faGripLines, faKeyboard, faLayerGroup, faLock, faLockOpen, faMagnifyingGlass,
 	faMagnifyingGlassMinus, faMagnifyingGlassPlus, faPen, faPlay, faPlug, faPlus, faRightFromBracket,
 	faSitemap, faTrashCan, faTriangleExclamation, faUser, faUserLock, faXmark,
 } from '@fortawesome/free-solid-svg-icons';
@@ -56,4 +56,5 @@ export const icons = {
 	rotate: faArrowRotateRight,
 	grip: faGripLines,
 	trash: faTrashCan,
+	palette: faKeyboard,
 };

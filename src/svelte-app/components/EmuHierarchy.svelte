@@ -960,6 +960,7 @@ function render() {
 		foreignObject
 			.append('xhtml:body')
 			.append('input')
+			.attr('class', 'artic-hierarchy-label-input')
 			.attr('value', getNodeText)
 			.style('width', '100%')
 			.style('height', '100%')
