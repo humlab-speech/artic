@@ -194,5 +194,6 @@
 	height: auto !important; padding: var(--sb-space-2) var(--sb-space-3) var(--sb-space-3);
 	background: var(--sb-surface-2); border-top: 1px solid var(--sb-border); text-align: left;
 	.sb-bottombar-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sb-space-2); }
-	.sb-selection { margin-left: auto; color: var(--sb-text-muted); font-size: var(--sb-size-sm); }
+	// flex-basis 0: the readout takes the space left on the row and never wraps it, so selecting does not grow the bar and shift the canvases
+	.sb-selection { flex: 1 1 0; min-width: 0; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--sb-text-muted); font-size: var(--sb-size-sm); }
 }
