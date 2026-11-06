@@ -8,6 +8,9 @@ export type Query = string;
 
 const port = () => process.env.ARTIC_PORT || '9000';
 
+/** The loading overlay ("Parsing ...") is only in the DOM while work is in progress; don't screenshot before it is gone. */
+const loaded = (page: Page) => page.waitForSelector('.artic-progressBar', { state: 'detached', timeout: 30_000 });
+
 export async function openStart(page: Page, scheme: Scheme, query: Query = '') {
 	await page.emulateMedia({ colorScheme: scheme });
 	await page.goto('/' + query);
@@ -21,6 +24,7 @@ export async function openDemo(page: Page, scheme: Scheme, query: Query = '', in
 	await page.click(`#demo${index}`);
 	await page.waitForSelector('.sb-toolbar', { timeout: 30_000 });
 	await page.waitForSelector('canvas', { timeout: 30_000 });
+	await loaded(page);
 	await page.waitForLoadState('networkidle');
 }
 
@@ -32,6 +36,7 @@ export async function openLocalFiles(page: Page, scheme: Scheme, query: Query = 
 		{ name: 'msajc003.json', mimeType: 'application/json', buffer: readFileSync('iframe-demo/msajc003_annot.json') },
 	]);
 	await page.waitForSelector('canvas', { timeout: 30_000 });
+	await loaded(page);
 	await page.waitForLoadState('networkidle');
 }
 
@@ -41,6 +46,7 @@ export async function openUrlMode(page: Page, scheme: Scheme, query: Query = '')
 	const extra = query ? '&' + query.replace(/^\?/, '') : '';
 	await page.goto(`/?audioGetUrl=${base}/msajc003.wav&labelGetUrl=${base}/msajc003_annot.json&labelType=annotJSON${extra}`);
 	await page.waitForSelector('canvas', { timeout: 30_000 });
+	await loaded(page);
 	await page.waitForLoadState('networkidle');
 }
 
@@ -49,5 +55,6 @@ export async function openWs(page: Page, scheme: Scheme, query: Query = '') {
 	await page.emulateMedia({ colorScheme: scheme });
 	await page.goto('/?autoConnect=true' + query.replace(/^\?/, '&'));
 	await page.waitForSelector('canvas', { timeout: 30_000 });
+	await loaded(page);
 	await page.waitForLoadState('networkidle');
 }
