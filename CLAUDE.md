@@ -65,6 +65,7 @@ Tests use `test/angular-compat.js` shim that emulates Angular DI for existing te
 - **`ThemeService`** (`system|light|dark`, default system) sets `data-theme` on `<html>`. **`DataSourceService`** records provenance (`none|local|demo|server|url`) and derives capabilities (`canSave`, `canExport`, `canEditStructure`, ...); use them instead of raw `activeButtons` for save, export and structure editing.
 - **i18n:** `src/core/util/i18n.ts` (`t()`, services) and `stores/i18n.svelte.ts` (`tr()`, components); dictionaries in `src/i18n/{en,sv}.json` must keep key parity (tested). Help HTML stays English.
 - **Shell:** `src/svelte-app/components/shell/` (header, data selector, toolbar, start view, footer) and `ui/` primitives (`Button`, `Menu`, `Field`, `Badge`, `Icon`). Icons come only from `ui/icons.ts`. Keep the element IDs listed in `docs/plans/2026-10-13-sprakbanken-profile-redesign.md`, Appendix F.
+- **Symbol palette:** right drawer `components/PalettePanel.svelte`, state in `stores/palette.svelte.ts` (active label input, legal-label mode), palettes as JSON in `src/palettes/` (IPA, ExtIPA, prosodic), Praat/X-SAMPA conversion in `core/util/symbol-convert.ts` wired by `utils/palette-converter.ts`. Keys swallow `mousedown` so the label editor keeps focus.
 
 ### Data Flow
 
