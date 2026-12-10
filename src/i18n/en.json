@@ -289,7 +289,10 @@
 		"bundleLoad": "Error loading bundle: ",
 		"ssffConvert": "Error converting SSFF file to binary: ",
 		"bundleCorrupt": "The data for this bundle has been corrupted. This is most likely a bug that is hard to spot. Please contact a developer. The validation error is: ",
-		"bundleSave": "Error saving bundle: "
+		"bundleSave": "Error saving bundle: ",
+		"wsConnectionLost": "The connection to the server was lost before it answered.",
+		"wsNotConnected": "Not connected to the server right now.",
+		"bundleSaveKept": "The bundle could not be saved. Your changes are still open, and kept in this browser: save again once the connection is back. The reason was: "
 	},
 	"bottom": {
 		"zoomIn": "zoom in",
@@ -383,5 +386,18 @@
 			"nearOpen": "Near-open",
 			"open": "Open"
 		}
+	},
+	"connection": {
+		"reconnecting": "Lost the connection to the server. Reconnecting…",
+		"stopped": "The server refused the connection (are you still signed in to Visp?).",
+		"workKept": "Your work stays open and is kept in this browser.",
+		"reconnectNow": "Reconnect now",
+		"restored": "Connected to the server again."
+	},
+	"draft": {
+		"restorePrompt": "This browser has changes to {bundle} from {when} that were never saved to the server. Restore them? (Cancel discards them.)",
+		"restoreStale": "Note: the bundle has been changed on the server since then; restoring and saving replaces those changes.",
+		"restored": "Unsaved changes restored. Save to send them to the server.",
+		"storeFailed": "This browser could not keep a copy of your unsaved changes (storage full?). Save often."
 	}
 }

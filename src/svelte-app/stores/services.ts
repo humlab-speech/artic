@@ -66,6 +66,7 @@ import { dbObjLoadSaveService } from '../../core/services/db-obj-load-save.servi
 
 // Tier 11
 import { handleGlobalKeystrokesService } from '../../core/services/handleglobalkeystrokes.service';
+import { draftService } from '../../core/services/draft.service';
 
 // Re-export all singletons for component access
 export {
@@ -106,6 +107,7 @@ export {
 	appStateService,
 	dbObjLoadSaveService,
 	handleGlobalKeystrokesService,
+	draftService,
 };
 
 import { invalidate, invalidateConfig, invalidateMarkup } from './app-state.svelte';
@@ -372,5 +374,15 @@ export function initServices() {
 		return result;
 	};
 
-	console.log('[artic] Core services initialized (38 services wired)');
+	draftService.initDeps({
+		DataService: dataService,
+		HistoryService: historyService,
+		LoadedMetaDataService: loadedMetaDataService,
+		ConfigProviderService: configProviderService,
+		WebSocketHandlerService: webSocketHandlerService,
+		ModalService: modalService,
+	});
+	draftService.start();
+
+	console.log('[artic] Core services initialized (39 services wired)');
 }

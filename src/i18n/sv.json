@@ -289,7 +289,10 @@
 		"bundleLoad": "Fel vid inläsning av yttrandet: ",
 		"ssffConvert": "Fel vid konvertering av SSFF-filen till binärt format: ",
 		"bundleCorrupt": "Yttrandets data har blivit korrupt. Det är sannolikt ett svårupptäckt fel. Kontakta en utvecklare. Valideringsfelet är: ",
-		"bundleSave": "Fel vid sparande av yttrandet: "
+		"bundleSave": "Fel vid sparande av yttrandet: ",
+		"wsConnectionLost": "Anslutningen till servern bröts innan den svarade.",
+		"wsNotConnected": "Inte ansluten till servern just nu.",
+		"bundleSaveKept": "Yttrandet kunde inte sparas. Dina ändringar finns kvar och sparas i den här webbläsaren: spara igen när anslutningen är tillbaka. Orsaken var: "
 	},
 	"bottom": {
 		"zoomIn": "zooma in",
@@ -383,5 +386,18 @@
 			"nearOpen": "Nära öppen",
 			"open": "Öppen"
 		}
+	},
+	"connection": {
+		"reconnecting": "Anslutningen till servern bröts. Ansluter igen…",
+		"stopped": "Servern nekade anslutningen (är du fortfarande inloggad i Visp?).",
+		"workKept": "Ditt arbete ligger kvar och sparas i den här webbläsaren.",
+		"reconnectNow": "Anslut nu",
+		"restored": "Ansluten till servern igen."
+	},
+	"draft": {
+		"restorePrompt": "Den här webbläsaren har ändringar i {bundle} från {when} som aldrig sparades på servern. Vill du återställa dem? (Avbryt kastar dem.)",
+		"restoreStale": "Obs: yttrandet har ändrats på servern sedan dess; om du återställer och sparar ersätts de ändringarna.",
+		"restored": "Osparade ändringar återställda. Spara för att skicka dem till servern.",
+		"storeFailed": "Webbläsaren kunde inte spara en kopia av dina osparade ändringar (fullt lagringsutrymme?). Spara ofta."
 	}
 }

@@ -18,7 +18,7 @@
 		</div>
 	</div>
 	<div class="artic-modal-footer">
-		<Button id="artic-modal-cancel" label={tr('dialog.cancel')} onclick={() => modalService.close()} />
+		<Button id="artic-modal-cancel" label={tr('dialog.cancel')} onclick={() => modalService.closeAndResolve(null)} />
 		<Button id="artic-modal-confirm" {variant} label={tr('dialog.confirm')} onclick={() => modalService.confirm()} />
 	</div>
 </div>

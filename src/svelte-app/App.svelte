@@ -14,6 +14,7 @@
 	import ToastNotification from './components/ToastNotification.svelte';
 	import PerspectivesSidebar from './components/PerspectivesSidebar.svelte';
 	import NewVersionHint from './components/NewVersionHint.svelte';
+	import ConnectionBanner from './components/ConnectionBanner.svelte';
 	import SignalArea from './components/SignalArea.svelte';
 	import TwoDimPanel from './components/TwoDimPanel.svelte';
 	import PalettePanel from './components/PalettePanel.svelte';
@@ -86,10 +87,28 @@
 	});
 
 	// Event bus listeners
-	eventBus.on('connectionDisrupted').subscribe(() => {
-		appStateService.resetToInitState();
+
+	// A lost connection never resets the app: the work stays open while the
+	// websocket service reconnects, and a banner says so.
+	let connectionState: 'ok' | 'reconnecting' | 'stopped' = $state('ok');
+	eventBus.on('connectionLost').subscribe((data: any) => {
+		connectionState = data?.retrying === false ? 'stopped' : 'reconnecting';
+	});
+	eventBus.on('connectionRestored').subscribe(() => {
+		if (connectionState !== 'ok') {
+			connectionState = 'ok';
+			viewStateService.showToast(t('connection.restored'), 4000);
+		}
+	});
+	eventBus.on('draftRestored').subscribe(() => {
+		invalidate();
+		viewStateService.showToast(t('draft.restored'), 6000);
+	});
+	eventBus.on('draftStoreFailed').subscribe(() => {
+		viewStateService.showToast(t('draft.storeFailed'), 10000);
 	});
 	eventBus.on('resetToInitState').subscribe(() => {
+		connectionState = 'ok';
 		loadDefaultConfig();
 	});
 	eventBus.on('connectedToWSserver').subscribe((data: any) => {
@@ -223,6 +242,14 @@
 		viewStateService.setTransitionTime(motion.period);
 	}
 
+	/** A step of connecting failed: report it and start over, as a failed reply always did. */
+	function connectFailed(err: any) {
+		const reason = err?.status?.message ?? (typeof err === 'string' ? err : JSON.stringify(err));
+		modalService.open('views/error.html', t('msg.wsComm') + reason).then(() => {
+			appStateService.resetToInitState();
+		});
+	}
+
 	function handleConnectedToWSserver(data: any) {
 		const session = data.session;
 		const reload = data.reload;
@@ -250,7 +277,7 @@
 							}
 						});
 					}
-				});
+				}, connectFailed);
 			} else {
 				modalService.open('views/error.html',
 					t('msg.protocolMismatch') + res.protocol + '" v' + res.version
@@ -258,7 +285,7 @@
 					appStateService.resetToInitState();
 				});
 			}
-		});
+		}, connectFailed);
 	}
 
 	function innerHandleConnectedToWSserver(data: any) {
@@ -296,7 +323,7 @@
 						if (reload) {
 							loadedMetaDataService.openCollapseSession(session.session);
 						}
-					});
+					}, connectFailed);
 				} else {
 					modalService.open('views/error.html', t('msg.dbConfigInvalid') + JSON.stringify(validRes2, null, 4)).then(() => {
 						appStateService.resetToInitState();
@@ -307,7 +334,7 @@
 					appStateService.resetToInitState();
 				});
 			}
-		});
+		}, connectFailed);
 	}
 
 	function loadFilesForEmbeddedApp() {
@@ -482,6 +509,7 @@
 	<BundleListSidebar />
 
 	<div class="artic-window" id="mainWindow">
+		<ConnectionBanner state={connectionState} onReconnect={() => ioHandlerService.WebSocketHandlerService.reconnectNow()} />
 		<ProgressBar
 			open={somethingInProgress}
 			txt={somethingInProgressTxt}

@@ -1,6 +1,7 @@
 import { t } from '../util/i18n';
 import { WavRangeReq } from '../workers/wavrangereq.worker';
 import { httpGet } from '../util/http-get';
+import { eventBus } from '../util/event-bus';
 
 export class DbObjLoadSaveService {
 	// Dependencies — set via initDeps()
@@ -90,6 +91,7 @@ export class DbObjLoadSaveService {
 
 					this.ViewStateService.somethingInProgress = false;
 					this.ViewStateService.somethingInProgressTxt = t('progress.done');
+					eventBus.emit('bundleLoaded', { bndl });
 				}, (errMess) => {
 					this.ModalService.open('views/error.html', t('msg.ssffParse') + errMess.status.message).then(() => {
 						this.AppStateService.resetToInitState();
@@ -174,6 +176,7 @@ export class DbObjLoadSaveService {
 			this.ViewStateService.setState('labeling');
 			this.ViewStateService.somethingInProgress = false;
 			this.ViewStateService.somethingInProgressTxt = t('progress.done');
+			eventBus.emit('bundleLoaded', { bndl });
 		} catch(err) {
 			var errMsg = err && err.status ? err.status.message : (err && err.message ? err.message : JSON.stringify(err));
 			this.ModalService.open('views/error.html', t('msg.audioStream') + errMsg).then(() => {
@@ -242,6 +245,7 @@ export class DbObjLoadSaveService {
 							return this.loadBundle(bndl, "");
 						});
 					} else if (messModal === 'discardChanges') {
+						eventBus.emit('draftDiscarded', { bndl: curBndl });
 						this.HistoryService.resetToInitState();
 						return this.loadBundle(bndl, "");
 					}
@@ -306,12 +310,17 @@ export class DbObjLoadSaveService {
 
 
 				}, (errMess) => {
-					if (errMess.data) {
-						this.ModalService.open('views/error.html', t('msg.bundleLoad') + errMess.data).then(() => {
-							this.AppStateService.resetToInitState();
-						});
+					const reason = errMess?.data ?? errMess?.status?.message ?? String(errMess);
+					const openBndl = this.LoadedMetaDataService.getCurBndl();
+					if (openBndl && openBndl.name !== undefined) {
+						// the open bundle is still on screen and unchanged (it had no unsaved
+						// changes, or loadBundle would have asked first): stay on it
+						this.ViewStateService.somethingInProgress = false;
+						this.ViewStateService.somethingInProgressTxt = '';
+						this.ViewStateService.setState('labeling');
+						this.ModalService.open('views/error.html', t('msg.bundleLoad') + reason);
 					} else {
-						this.ModalService.open('views/error.html', t('msg.bundleLoad') + errMess.status.message).then(() => {
+						this.ModalService.open('views/error.html', t('msg.bundleLoad') + reason).then(() => {
 							this.AppStateService.resetToInitState();
 						});
 					}
@@ -342,6 +351,8 @@ export class DbObjLoadSaveService {
 				return Promise.all(ssffPromises).then(() => {
 					return this.getAnnotationAndSaveBndl(bundleData);
 				}, (errMess) => {
+					this.ViewStateService.somethingInProgress = false;
+					this.ViewStateService.setState('labeling');
 					this.ModalService.open('views/error.html', t('msg.ssffConvert') + (errMess.status ? errMess.status.message : errMess));
 					return Promise.reject(errMess);
 				});
@@ -403,10 +414,15 @@ export class DbObjLoadSaveService {
 				this.ViewStateService.somethingInProgress = false;
 				this.HistoryService.movesAwayFromLastSave = 0;
 				this.ViewStateService.setState('labeling');
+				eventBus.emit('bundleSaved', { bndl: curBndl });
 			}, (errMess) => {
-				this.ModalService.open('views/error.html', t('msg.bundleSave') + errMess.status.message).then(() => {
-					this.AppStateService.resetToInitState();
-				});
+				// Not saved, but nothing is lost: the annotation stays open with its changes
+				// (and in the browser's draft store), so the user can save again later.
+				this.ViewStateService.somethingInProgressTxt = '';
+				this.ViewStateService.somethingInProgress = false;
+				this.ViewStateService.setState('labeling');
+				const reason = errMess?.status?.message ?? String(errMess);
+				this.ModalService.open('views/error.html', t('msg.bundleSaveKept') + reason);
 				return Promise.reject(errMess);
 			});
 		}
