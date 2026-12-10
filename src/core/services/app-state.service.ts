@@ -19,12 +19,19 @@ export class AppStateService {
 	}) { Object.assign(this, deps); }
 
 	public resetToInitState() {
+		// before anything is cleared: lets the draft store write the last unsaved changes
+		eventBus.emit('beforeResetToInitState');
 		this.DataSourceService?.set('none');
 		if(this.IoHandlerService.WebSocketHandlerService.isConnected()) {
-			this.IoHandlerService.WebSocketHandlerService.disconnectWarning().then(() => {
+			// servers that do not know DISCONNECTWARNING answer with an error: close either way
+			const close = () => {
 				console.info('Closing websocket connection to server');
 				this.IoHandlerService.WebSocketHandlerService.closeConnect();
-			});
+			};
+			this.IoHandlerService.WebSocketHandlerService.disconnectWarning().then(close, close);
+		} else {
+			// stops a reconnect in progress
+			this.IoHandlerService.WebSocketHandlerService.closeConnect();
 		}
 		this.LoadedMetaDataService.resetToInitState();
 		this.SoundHandlerService.audioBuffer = {};

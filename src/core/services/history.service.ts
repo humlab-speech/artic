@@ -1,5 +1,6 @@
 import { t } from '../util/i18n';
 import { deepCopy } from '../util/deep-copy';
+import { eventBus } from '../util/event-bus';
 
 export class HistoryService {
 
@@ -335,6 +336,7 @@ export class HistoryService {
 			if (this.undoStack.length > HistoryService.MAX_UNDO) this.undoStack.shift();
 			this.movesAwayFromLastSave += 1;
 			this.PublisherService.publishUnsavedBundleToParentWindow();
+			eventBus.emit('annotationChanged');
 		}
 		console.info(this.curChangeObj);
 		// reset this.curChangeObj
@@ -355,6 +357,7 @@ export class HistoryService {
 			if (this.undoStack.length > HistoryService.MAX_UNDO) this.undoStack.shift();
 			this.movesAwayFromLastSave += 1;
 			this.PublisherService.publishUnsavedBundleToParentWindow();
+			eventBus.emit('annotationChanged');
 		}
 		// reset this.curChangeObj
 		this.curChangeObj = {};
@@ -372,6 +375,7 @@ export class HistoryService {
 			this.undoStack.pop();
 			this.movesAwayFromLastSave -= 1;
 			this.PublisherService.publishUnsavedBundleToParentWindow();
+			eventBus.emit('annotationChanged');
 		}
 
 	}
@@ -385,6 +389,7 @@ export class HistoryService {
 			this.redoStack.pop();
 			this.movesAwayFromLastSave += 1;
 			this.PublisherService.publishUnsavedBundleToParentWindow();
+			eventBus.emit('annotationChanged');
 		}
 	}
 
